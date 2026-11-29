@@ -1,9 +1,5 @@
 [
   {
-    "cancion_id": 1,
-    "momento_liturgico": "general"
-  },
-  {
     "cancion_id": 2,
     "momento_liturgico": "maria"
   },
