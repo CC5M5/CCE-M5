@@ -314,22 +314,24 @@ def _render_base(
   {base_href}
   <title>{html_module.escape(title)} - Editor Diapositivas CCE-M5</title>
   <style>
-    :root {{ --accent: #7C3AED; --bg: #f8f9fa; --card: #fff; {vars_fuente} }}
-    body {{ font-family: system-ui, sans-serif; background: var(--bg); margin: 0; padding: 20px; }}
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap');
+    :root {{ --accent: #1e5631; --accent-claro: #2d7a4a; --bg: #f5f5f5; --card: #fff; --border: #e2e8f0; --text: #1f2937; --muted: #64748b; {vars_fuente} }}
+    body {{ font-family: 'Merriweather', Georgia, serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }}
+    header, h1, h2, h3, h4, button, a, label, input, select {{ font-family: 'Montserrat', 'Segoe UI', sans-serif; }}
     header {{ max-width: 1600px; margin: 0 auto 20px; }}
-    h1 {{ color: var(--accent); margin: 0 0 10px; }}
+    h1 {{ color: var(--accent); margin: 0 0 10px; font-weight: 700; }}
     .container {{ max-width: 1600px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 20px; }}
-    aside {{ background: var(--card); border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); max-height: 85vh; overflow: auto; }}
+    aside {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); max-height: 85vh; overflow: auto; }}
     aside details {{ margin-bottom: 10px; }}
-    aside summary {{ cursor: pointer; font-weight: 600; color: #333; padding: 6px; border-radius: 6px; }}
+    aside summary {{ cursor: pointer; font-weight: 600; color: #334155; padding: 6px; border-radius: 6px; }}
     aside summary:hover {{ background: #f0f0f0; }}
-    aside a {{ display: block; padding: 5px 8px; color: #444; text-decoration: none; border-radius: 6px; font-size: 13px; }}
+    aside a {{ display: block; padding: 5px 8px; color: #334155; text-decoration: none; border-radius: 6px; font-size: 13px; }}
     aside a:hover {{ background: #f0f0f0; }}
     aside a.active {{ background: var(--accent); color: #fff; }}
-    main {{ background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }}
-    label {{ display: block; margin: 12px 0 4px; font-weight: 600; font-size: 14px; color: #555; }}
-    input[type="text"], textarea, select {{ width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; box-sizing: border-box; }}
-    textarea {{ min-height: 320px; font-family: system-ui, sans-serif; line-height: 1.35; }}
+    main {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }}
+    label {{ display: block; margin: 12px 0 4px; font-weight: 600; font-size: 14px; color: #334155; }}
+    input[type="text"], textarea, select {{ width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; box-sizing: border-box; }}
+    textarea {{ min-height: 320px; line-height: 1.35; }}
     .two-col {{ display: grid; grid-template-columns: 1fr 480px; gap: 20px; }}
     .preview {{ background: #111; border-radius: 12px; padding: 15px; display: flex; align-items: center; justify-content: center; min-height: 420px; }}
     .preview-frame {{ width: 440px; height: 330px; background: linear-gradient(135deg, var(--liturgia-from) 0%, var(--liturgia-to) 100%); border-radius: 12px; overflow: hidden; position: relative; box-shadow: 0 12px 40px rgba(0,0,0,0.25); }}
@@ -345,7 +347,7 @@ def _render_base(
     .preview-frame .contenido br {{ display: block; content: ""; margin-bottom: 0.05em; }}
     .preview-frame.cancion .contenido {{ line-height: 1.22; }}
     .preview-frame.cancion .contenido br {{ margin-bottom: 0; }}
-    .preview-frame .tarjeta {{ background: rgba(255,255,255,0.94); border-radius: 12px; padding: 14px 18px; box-shadow: 0 8px 24px rgba(124,58,237,0.12); max-height: 86%; overflow: auto; z-index: 5; }}
+    .preview-frame .tarjeta {{ background: rgba(255,255,255,0.94); border-radius: 12px; padding: 14px 18px; box-shadow: 0 8px 24px rgba(30,86,49,0.12); max-height: 86%; overflow: auto; z-index: 5; }}
     .preview-frame .cuadro-imagen {{ position: absolute; bottom: 50px; right: 18px; width: 110px; height: 110px; z-index: 6; touch-action: none; }}
     .preview-frame .cuadro-imagen .ilustracion {{ width: 100%; height: 100%; display: block; opacity: 0.98; border-radius: 8px; object-fit: contain; }}
     .preview-frame .posicionable {{ position: absolute; margin: 0; cursor: move; touch-action: none; box-sizing: border-box; }}
@@ -355,23 +357,23 @@ def _render_base(
     .preview-frame .logo-lema {{ position: absolute; bottom: 10px; right: 14px; height: 22px; width: auto; z-index: 10; }}
     .preview-frame:has(.ilustracion) .tarjeta {{ margin-right: 110px; }}
     button {{ background: var(--accent); color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 12px; margin-right: 8px; }}
-    button:hover {{ opacity: 0.9; }}
+    button:hover {{ background: var(--accent-claro); }}
     button.secondary {{ background: #64748b; }}
     .msg {{ padding: 12px; border-radius: 8px; margin-bottom: 15px; }}
     .msg.ok {{ background: #d1fae5; color: #065f46; }}
     .msg.err {{ background: #fee2e2; color: #991b1b; }}
-    .miniaturas {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; max-height: 360px; overflow: auto; padding: 10px; border: 1px solid #eee; border-radius: 8px; }}
+    .miniaturas {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; max-height: 360px; overflow: auto; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; }}
     .miniaturas label {{ display: flex; flex-direction: column; align-items: center; cursor: pointer; margin: 0; padding: 6px; border-radius: 8px; position: relative; }}
-    .miniaturas label:hover {{ background: #f3f0ff; }}
-    .miniaturas img {{ width: 100px; height: 100px; object-fit: contain; border-radius: 8px; border: 2px solid transparent; background: #f8f8f8; }}
+    .miniaturas label:hover {{ background: #e8f5e9; }}
+    .miniaturas img {{ width: 100px; height: 100px; object-fit: contain; border-radius: 8px; border: 2px solid transparent; background: #f5f5f5; }}
     .miniaturas input {{ display: none; }}
-    .miniaturas input:checked + img {{ border-color: var(--accent); background: #ede9fe; }}
-    .miniaturas small {{ font-size: 10px; color: #666; text-align: center; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+    .miniaturas input:checked + img {{ border-color: var(--accent); background: #e8f5e9; }}
+    .miniaturas small {{ font-size: 10px; color: #64748b; text-align: center; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
     .miniaturas label:hover small {{ white-space: normal; overflow: visible; position: absolute; bottom: 2px; left: 2px; right: 2px; background: rgba(255,255,255,0.95); padding: 3px; border-radius: 4px; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }}
     .filtros-imagenes {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }}
     .filtros-imagenes button {{ margin: 0; padding: 6px 12px; font-size: 13px; background: #e2e8f0; color: #334155; }}
     .filtros-imagenes button.active {{ background: var(--accent); color: #fff; }}
-    .buscador-imagenes {{ width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; font-size: 14px; }}
+    .buscador-imagenes {{ width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px; }}
     .toolbar {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }}
     @media (max-width: 1100px) {{
       .container {{ grid-template-columns: 1fr; }}
@@ -1076,11 +1078,11 @@ def nueva_cancion_diapositivas():
     <form method="post" action="{_root()}/canciones/nueva/guardar">
       <div style="margin-bottom:12px;">
         <label><strong>Título</strong></label>
-        <input type="text" name="titulo" placeholder="Título de la canción" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;box-sizing:border-box;">
+        <input type="text" name="titulo" placeholder="Título de la canción" required style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box;">
       </div>
       <div style="margin-bottom:12px;">
         <label><strong>Tono (opcional)</strong></label>
-        <input type="text" name="tono" placeholder="Ej: Do" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;box-sizing:border-box;">
+        <input type="text" name="tono" placeholder="Ej: Do" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box;">
       </div>
       <div style="margin-bottom:12px;">
         <label><strong>Momentos litúrgicos</strong></label><br>
@@ -1206,7 +1208,7 @@ def listar_presentaciones():
     pres = _get_presentaciones()
 
     def _badge_estado(estado):
-        color = {"borrador": "#f59e0b", "generado": "#10b981", "publicado": "#7c3aed"}.get(
+        color = {"borrador": "#f59e0b", "generado": "#10b981", "publicado": "#1e5631"}.get(
             estado, "#64748b"
         )
         label = {
@@ -1223,12 +1225,12 @@ def listar_presentaciones():
     content = f"""<h2>Presentaciones semanales</h2>
     <p>Selecciona una fecha para armar la composición de diapositivas desde el catálogo.</p>
     <div style="margin-bottom:15px; display:flex; gap:10px; flex-wrap:wrap;">
-      <a href="{_root()}/presentaciones/nueva" style="text-decoration:none;background:#7C3AED;color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;display:inline-block;">➕ Nueva presentación</a>
+      <a href="{_root()}/presentaciones/nueva" style="text-decoration:none;background:#1e5631;color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;display:inline-block;">➕ Nueva presentación</a>
       <a href="{_root()}/canciones/nueva" style="text-decoration:none;background:#475569;color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;display:inline-block;">➕ Añadir canción al cancionero</a>
     </div>
     <table style="width:100%;border-collapse:collapse">
       <thead>
-        <tr style="text-align:left;border-bottom:2px solid #ddd"><th>Fecha</th><th>Celebración</th><th>Color</th><th>Slides</th><th>Estado</th><th>Acciones</th></tr>
+        <tr style="text-align:left;border-bottom:2px solid #e2e8f0"><th>Fecha</th><th>Celebración</th><th>Color</th><th>Slides</th><th>Estado</th><th>Acciones</th></tr>
       </thead>
       <tbody>{filas}</tbody>
     </table>"""
@@ -1315,7 +1317,7 @@ def armar_presentacion(fecha: str):
     <form method="post" action="{_root()}/presentacion/{fecha}/guardar">
       <table style="width:100%;border-collapse:collapse;margin-bottom:15px">
         <thead>
-          <tr style="text-align:left;border-bottom:2px solid #ddd"><th>Nº</th><th>Tipo</th><th>Variante</th><th>Título</th><th>Activo</th></tr>
+          <tr style="text-align:left;border-bottom:2px solid #e2e8f0"><th>Nº</th><th>Tipo</th><th>Variante</th><th>Título</th><th>Activo</th></tr>
         </thead>
         <tbody>{"\n".join(filas)}</tbody>
       </table>
@@ -1673,7 +1675,7 @@ def nueva_presentacion():
         momentos_html += f"""
         <div style="margin-bottom:12px;">
             <label><strong>{html_module.escape(m.replace("_", " ").title())}</strong></label>
-            <select name="{m}" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:14px;">{opts}</select>
+            <select name="{m}" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">{opts}</select>
         </div>
         """
 
@@ -1683,7 +1685,7 @@ def nueva_presentacion():
     <form method="post" action="{_root()}/presentaciones/nueva/guardar">
         <div style="margin-bottom:12px;">
             <label><strong>Fecha (lectura)</strong></label>
-            <select name="fecha" required style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:14px;">{lectura_options}</select>
+            <select name="fecha" required style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">{lectura_options}</select>
         </div>
         {momentos_html}
         <button type="submit">💾 Crear presentación y composición</button>
@@ -1828,7 +1830,7 @@ def asignar_canciones(fecha: str):
         momentos_html += f"""
         <div style="margin-bottom:12px;">
             <label><strong>{html_module.escape(m.replace("_", " ").title())}</strong></label>
-            <select name="{m}" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:14px;">{opts}</select>
+            <select name="{m}" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">{opts}</select>
         </div>
         """
 
