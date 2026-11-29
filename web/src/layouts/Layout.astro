@@ -17,6 +17,9 @@ const {
 
 const site = import.meta.env.SITE_URL || 'https://cce-m5.github.io';
 const base = import.meta.env.BASE_PATH || '/';
+// Origen del panel de administración (API FastAPI, puerto 4323 por defecto).
+// Es un origen distinto al sitio estático; se configura con ADMIN_URL en el build.
+const adminUrl = import.meta.env.ADMIN_URL || 'http://192.168.68.240:4323';
 const colorMap = {
   verde: 'bg-liturgia-verde',
   morado: 'bg-liturgia-morado',
@@ -36,6 +39,7 @@ const navLinks = [
   { href: `${base}cancionero/`, label: 'Cancionero' },
   { href: `${base}musicos/`, label: 'Músicos' },
   { href: `${base}sobre/`, label: 'Sobre' },
+  { href: `${adminUrl}/admin/`, label: 'Administración' },
 ];
 
 const currentPath = Astro.url.pathname;

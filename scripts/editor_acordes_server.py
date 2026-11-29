@@ -153,24 +153,26 @@ def _render_base(
   {base_href}
   <title>{html_module.escape(title)} - Editor Acordes CCE-M5</title>
   <style>
-    :root {{ --accent: #7C3AED; --bg: #f8f9fa; --card: #fff; }}
-    body {{ font-family: system-ui, sans-serif; background: var(--bg); margin: 0; padding: 20px; }}
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap');
+    :root {{ --accent: #1e5631; --accent-claro: #2d7a4a; --bg: #f5f5f5; --card: #fff; --border: #e2e8f0; --text: #1f2937; --muted: #64748b; }}
+    body {{ font-family: 'Merriweather', Georgia, serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }}
+    header, h1, h2, h3, h4, button, a, label, input, select {{ font-family: 'Montserrat', 'Segoe UI', sans-serif; }}
     header {{ max-width: 1400px; margin: 0 auto 20px; }}
-    h1 {{ color: var(--accent); margin: 0 0 10px; }}
+    h1 {{ color: var(--accent); margin: 0 0 10px; font-weight: 700; }}
     .container {{ max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 300px 1fr; gap: 20px; }}
-    aside {{ background: var(--card); border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); max-height: 85vh; overflow: auto; }}
+    aside {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); max-height: 85vh; overflow: auto; }}
     aside a {{ display: block; padding: 6px 8px; color: #333; text-decoration: none; border-radius: 6px; font-size: 14px; }}
     aside a:hover {{ background: #f0f0f0; }}
     aside a.active {{ background: var(--accent); color: #fff; }}
-    main {{ background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }}
-    textarea {{ width: 100%; min-height: 450px; font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, "Courier New", monospace; font-size: 16px; line-height: 1.35; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; white-space: pre; overflow-wrap: normal; overflow-x: auto; }}
+    main {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }}
+    textarea {{ width: 100%; min-height: 450px; font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, "Courier New", monospace; font-size: 16px; line-height: 1.35; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; white-space: pre; overflow-wrap: normal; overflow-x: auto; }}
     button {{ background: var(--accent); color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; }}
-    button:hover {{ opacity: 0.9; }}
-    .preview {{ padding: 15px; background: #fafafa; border-radius: 8px; border: 1px solid #eee; white-space: pre; }}
+    button:hover {{ background: var(--accent-claro); }}
+    .preview {{ padding: 15px; background: #f5f5f5; border-radius: 8px; border: 1px solid #e2e8f0; white-space: pre; }}
     .msg {{ padding: 12px; border-radius: 8px; margin-bottom: 15px; }}
     .msg.ok {{ background: #d1fae5; color: #065f46; }}
     .msg.err {{ background: #fee2e2; color: #991b1b; }}
-    .meta {{ color: #666; font-size: 14px; margin-bottom: 15px; }}
+    .meta {{ color: var(--muted); font-size: 14px; margin-bottom: 15px; }}
     .two-col {{ display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }}
     .cancion-con-acordes {{ font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, "Courier New", monospace; line-height: 0.3; white-space: pre; }}
     .bloque-acordes-letra {{ margin-bottom: 0; }}
@@ -191,7 +193,7 @@ def _render_base(
     <h1>🎵 Editor de Acordes CCE-M5</h1>
     <p>Edición local con commit automático. URL de origen se mantiene como referencia.</p>
     <nav style="margin-top:10px;display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="{_root()}/cancionero/nueva" style="text-decoration:none;background:#7C3AED;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;">➕ Nueva canción</a>
+      <a href="{_root()}/cancionero/nueva" style="text-decoration:none;background:#1e5631;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;">➕ Nueva canción</a>
     </nav>
   </header>
   <div class="container">
@@ -299,11 +301,11 @@ def nueva_cancion():
     <form method="post" action="{_root()}/cancionero/nueva/guardar">
       <div style="margin-bottom:12px;">
         <label><strong>Título</strong></label>
-        <input type="text" name="titulo" placeholder="Título de la canción" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;box-sizing:border-box;">
+        <input type="text" name="titulo" placeholder="Título de la canción" required style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box;">
       </div>
       <div style="margin-bottom:12px;">
         <label><strong>Tono (opcional)</strong></label>
-        <input type="text" name="tono" placeholder="Ej: Do" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;box-sizing:border-box;">
+        <input type="text" name="tono" placeholder="Ej: Do" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box;">
       </div>
       <div style="margin-bottom:12px;">
         <label><strong>Momentos litúrgicos</strong></label><br>
@@ -316,7 +318,7 @@ def nueva_cancion():
         </div>
         <div class="preview">
           <strong>Preview</strong>
-          <p style="color:#666;">Se generará al guardar.</p>
+          <p style="color:#64748b;">Se generará al guardar.</p>
         </div>
       </div>
       <button type="submit">💾 Crear canción y commitear</button>
