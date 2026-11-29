@@ -850,7 +850,12 @@
             });
             if (iframeSources[target]) {
               const iframe = iframeSources[target].el;
-              if (iframe && !iframe.src) iframe.src = iframeSources[target].src;
+              // Comprobamos el atributo ("" al inicio) en vez de iframe.src:
+              // un src="" se resuelve al URL actual, por lo que iframe.src siempre
+              // sería truthy y nunca se asignaría la fuente real.
+              if (iframe && iframe.getAttribute('src') !== iframeSources[target].src) {
+                iframe.src = iframeSources[target].src;
+              }
             }
           });
         });
