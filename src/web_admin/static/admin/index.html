@@ -8,13 +8,17 @@
     <meta http-equiv="Expires" content="0" />
     <title>Administrador · CCE M5</title>
     <style>
+      @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap');
       * { box-sizing: border-box; }
       body {
         margin: 0;
         min-height: 100vh;
-        background: #f8fafc;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f5f5f5;
+        font-family: 'Merriweather', Georgia, serif;
         color: #1e293b;
+      }
+      h1, h2, h3, h4, h5, h6, button, a, label, input, select {
+        font-family: 'Montserrat', 'Segoe UI', sans-serif;
       }
       header {
         background: #1e5631;
@@ -44,6 +48,7 @@
       main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
       .card {
         background: #fff;
+        border: 1px solid #e2e8f0;
         border-radius: 0.75rem;
         box-shadow: 0 1px 3px rgba(0,0,0,0.06);
         padding: 1.25rem;
@@ -151,6 +156,36 @@
       }
       dialog::backdrop { background: rgba(15,23,42,0.45); }
       .dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+      .tabs {
+        display: flex;
+        gap: 0.25rem;
+        margin-bottom: 1rem;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        overflow: hidden;
+      }
+      .tab {
+        flex: 1;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: none;
+        background: transparent;
+        color: #64748b;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .tab:hover { background: #f1f5f9; color: #334155; }
+      .tab.active { background: #1e5631; color: #fff; }
+      .tab-content { display: block; }
+      .tab-content iframe {
+        width: 100%;
+        height: calc(100vh - 150px);
+        min-height: 550px;
+        border: none;
+        background: #f5f5f5;
+      }
     </style>
   </head>
   <body>
@@ -169,6 +204,12 @@
     </header>
 
     <main>
+      <div class="tabs" role="tablist" aria-label="Secciones del panel">
+        <button class="tab active" id="tab-btn-panel" data-tab="panel" role="tab" aria-selected="true" aria-controls="tab-panel">Panel</button>
+        <button class="tab" id="tab-btn-acordes" data-tab="acordes" role="tab" aria-selected="false" aria-controls="tab-acordes">Acordes</button>
+        <button class="tab" id="tab-btn-diapositivas" data-tab="diapositivas" role="tab" aria-selected="false" aria-controls="tab-diapositivas">Diapositivas</button>
+      </div>
+      <div id="tab-panel" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-panel">
       <section class="card">
         <h2>📅 Nueva gestión</h2>
         <div class="row">
@@ -276,6 +317,13 @@
         </table>
         <div id="users-alert" class="alert"></div>
       </section>
+      </div>
+      <div id="tab-acordes" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-acordes" style="display:none;">
+        <iframe id="iframe-acordes" src="" title="Editor de acordes" loading="lazy"></iframe>
+      </div>
+      <div id="tab-diapositivas" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-diapositivas" style="display:none;">
+        <iframe id="iframe-diapositivas" src="" title="Editor de diapositivas" loading="lazy"></iframe>
+      </div>
     </main>
 
     <dialog id="user-dialog">
@@ -781,6 +829,32 @@
 
       listWorkflows();
       loadPublished();
+
+      // ---- Pestañas: Panel / Acordes / Diapositivas ----
+      (function setupTabs() {
+        const tabButtons = Array.from(document.querySelectorAll('.tab'));
+        const iframeSources = {
+          acordes: { el: document.getElementById('iframe-acordes'), src: '/editor-acordes/' },
+          diapositivas: { el: document.getElementById('iframe-diapositivas'), src: '/editor-diapositivas/' },
+        };
+        tabButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.dataset.tab;
+            tabButtons.forEach(function (b) {
+              const active = b.dataset.tab === target;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            document.querySelectorAll('.tab-content').forEach(function (tc) {
+              tc.style.display = (tc.id === 'tab-' + target) ? 'block' : 'none';
+            });
+            if (iframeSources[target]) {
+              const iframe = iframeSources[target].el;
+              if (iframe && !iframe.src) iframe.src = iframeSources[target].src;
+            }
+          });
+        });
+      })();
     </script>
   </body>
 </html>
