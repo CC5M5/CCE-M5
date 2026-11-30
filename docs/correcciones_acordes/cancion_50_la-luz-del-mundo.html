@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>LA LUZ DEL MUNDO</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>LA LUZ DEL MUNDO — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/la-luz-del-mundo.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/la-luz-del-mundo.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Do Sol
+Tú eres del mundo la luz , Tú eres del mundo la luz</pre><pre>Lam Re7
+pero en lumbre que no arde no cocina ni m i madre.</pre><pre>Do Fa Sib Do
+Hay que iluminar y ser del mundo la luz.</pre><pre>Mim7 La7 Re7
+HAY QUE ENCENDER LA LÁMPARA,</pre><pre>Rem7 Sol7 Do
+HAY QUE DESPERTAR,</pre><pre>Mim7 La7 Re7
+PARA QUE EL MUNDO TENGA LUZ</pre><pre>Fa Sol
+Y TODOS VIVAN EN PAZ.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Tú eres del mundo la luz , Tú eres del mundo la luz</td><td>Do Sol</td><td>Do → Tú (pos 0)<br>Sol → ? (pos 51)</td><td> Do                                                Sol</td></tr><tr><td>pero en lumbre que no arde no cocina ni m i madre.</td><td>Lam Re7</td><td>Lam → lumbre (pos 8)<br>Re7 → i (pos 42)</td><td>        Lam                               Re7</td></tr><tr><td>Hay que iluminar y ser del mundo la luz.</td><td>Do Fa Sib Do</td><td>Do → que (pos 4)<br>Fa → ? (pos 40)<br>Sib → ? (pos 40)<br>Do → ? (pos 40)</td><td>    Do                                  Fa Sib Do</td></tr><tr><td>HAY QUE ENCENDER LA LÁMPARA,</td><td>Mim7 La7 Re7</td><td>Mim7 → ENCENDER (pos 8)<br>La7 → LA (pos 17)<br>Re7 → LÁMPARA, (pos 20)</td><td>        Mim7     La7 Re7</td></tr><tr><td>HAY QUE DESPERTAR,</td><td>Rem7 Sol7 Do</td><td>Rem7 → DESPERTAR, (pos 8)<br>Sol7 → DESPERTAR, (pos 8)<br>Do → DESPERTAR, (pos 8)</td><td>        Rem7 Sol7 Do</td></tr><tr><td>PARA QUE EL MUNDO TENGA LUZ</td><td>Mim7 La7 Re7</td><td>Mim7 → MUNDO (pos 12)<br>La7 → MUNDO (pos 12)<br>Re7 → TENGA (pos 18)</td><td>            Mim7 La7 Re7</td></tr><tr><td>Y TODOS VIVAN EN PAZ.</td><td>Fa Sol</td><td>Fa → Y (pos 0)<br>Sol → PAZ. (pos 17)</td><td> Fa              Sol</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Do                                                Sol
+Tú eres del mundo la luz , Tú eres del mundo la luz
+
+        Lam                               Re7
+pero en lumbre que no arde no cocina ni m i madre.
+
+    Do                                  Fa Sib Do
+Hay que iluminar y ser del mundo la luz.
+
+Tú eres del mundo la sal, Tú eres del mundo la sal
+
+Pero una sal mojada ya no sirve para nada.
+
+Hay que ser la sal que nunca pierde el sabor.
+
+        Mim7     La7 Re7
+HAY QUE ENCENDER LA LÁMPARA,
+
+        Rem7 Sol7 Do
+HAY QUE DESPERTAR,
+
+            Mim7 La7 Re7
+PARA QUE EL MUNDO TENGA LUZ
+
+ Fa              Sol
+Y TODOS VIVAN EN PAZ.
+
+Tú eres la casa de Dios. (2)
+
+Pero a una casa en ruinas nadie puede ir a vivir.
+
+La casa de Dios es siempre casa de sol.
+
+Tú eres del mundo la luz. (2)
+
+Pero una buena luz necesita un buen candil.
+
+Hay que iluminar y ser del mundo la luz.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re7&#x27; entre dos palabras; más cercano por centro -&gt; palabra 10</li><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sib&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La7&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li><li>acorde &#x27;Rem7&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>dos o más acordes sobre la palabra 2 (&#x27;DESPERTAR,&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;DESPERTAR,&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;DESPERTAR,&#x27;)</li><li>acorde &#x27;Mim7&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li><li>dos o más acordes sobre la palabra 3 (&#x27;MUNDO&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;MUNDO&#x27;)</li></ul>
+</body>
+</html>

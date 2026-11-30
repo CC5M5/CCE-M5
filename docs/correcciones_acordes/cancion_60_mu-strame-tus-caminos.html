@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MUÉSTRAME TUS CAMINOS</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>MUÉSTRAME TUS CAMINOS — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/muestrame-tus-caminos.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/muestrame-tus-caminos.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Mim La
+Muéstrame tus caminos,</pre><pre>Re Sim
+instrúyeme en tus sendas.</pre><pre>Do La
+Muéstrame tus caminos,</pre><pre>Re
+instrúyeme en tus sendas.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Muéstrame tus caminos,</td><td>Mim La</td><td>Mim → ? (pos 22)<br>La → ? (pos 22)</td><td>                      Mim La</td></tr><tr><td>instrúyeme en tus sendas.</td><td>Re Sim</td><td>Re → ? (pos 25)<br>Sim → ? (pos 25)</td><td>                         Re Sim</td></tr><tr><td>Muéstrame tus caminos,</td><td>Do La</td><td>Do → ? (pos 22)<br>La → ? (pos 22)</td><td>                      Do La</td></tr><tr><td>instrúyeme en tus sendas.</td><td>Re</td><td>Re → ? (pos 25)</td><td>                         Re</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo">                      Mim La
+Muéstrame tus caminos,
+
+                         Re Sim
+instrúyeme en tus sendas.
+
+                      Do La
+Muéstrame tus caminos,
+
+                         Re
+instrúyeme en tus sendas.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Mim&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sim&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

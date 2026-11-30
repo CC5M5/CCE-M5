@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>OH POBREZA</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>OH POBREZA — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/oh-pobreza.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/oh-pobreza.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Rem Lam Rem Lam
+Oh pobreza, fuente de riqueza</pre><pre>Rem Lam Rem Lam
+Señor siémbranos alma de pobre.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Oh pobreza, fuente de riqueza</td><td>Rem Lam Rem Lam</td><td>Rem → Oh (pos 0)<br>Lam → pobreza, (pos 3)<br>Rem → fuente (pos 12)<br>Lam → riqueza (pos 22)</td><td> Rem Lam    Rem       Lam</td></tr><tr><td>Señor siémbranos alma de pobre.</td><td>Rem Lam Rem Lam</td><td>Rem → Señor (pos 0)<br>Lam → siémbranos (pos 6)<br>Rem → pobre. (pos 25)<br>Lam → ? (pos 31)</td><td> Rem  Lam                Rem   Lam</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Rem Lam    Rem       Lam
+Oh pobreza, fuente de riqueza
+
+ Rem  Lam                Rem   Lam
+Señor siémbranos alma de pobre.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Rem&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

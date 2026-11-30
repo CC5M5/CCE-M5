@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SANTO JESUITA</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>SANTO JESUITA — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/santo-jesuita.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/santo-jesuita.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Do
+**SANTO, SANTO, SANTO-O-O,**</pre><pre>Sol
+**SANTO ES EL SEÑOR,**</pre><pre>Fa Sol
+**DIOS DEL UNIVERSO-O,**</pre><pre>Do Sol
+**DIOS DEL UNIVERSO-O (bis)</pre><pre>Lam Mim
+** Llenos están el cielo y la tierra de tu</pre><pre>Fa Sol Do Sol
+gloria. Hosanna en el cielo-o, hosanna en el</pre><pre>Lam Mim
+cielo-o. Bendito el que viene en nombre del</pre><pre>Fa Sol Do Sol
+Señor. Hosanna en el cielo-o, hosanna en el</pre><pre>Do
+SANTO, SANTO, SANTO-O-O,</pre><pre>Fa Sol Do
+SANTO ES EL SEÑOR.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>**SANTO, SANTO, SANTO-O-O,**</td><td>Do</td><td>Do → **SANTO, (pos 0)</td><td> Do</td></tr><tr><td>**SANTO ES EL SEÑOR,**</td><td>Sol</td><td>Sol → **SANTO (pos 0)</td><td> Sol</td></tr><tr><td>**DIOS DEL UNIVERSO-O,**</td><td>Fa Sol</td><td>Fa → ? (pos 24)<br>Sol → ? (pos 24)</td><td>                        Fa Sol</td></tr><tr><td>**DIOS DEL UNIVERSO-O (bis)</td><td>Do Sol</td><td>Do → (bis) (pos 22)<br>Sol → ? (pos 27)</td><td>                      Do   Sol</td></tr><tr><td>** Llenos están el cielo y la tierra de tu</td><td>Lam Mim</td><td>Lam → ** (pos 0)<br>Mim → ? (pos 42)</td><td> Lam                                      Mim</td></tr><tr><td>gloria. Hosanna en el cielo-o, hosanna en el</td><td>Fa Sol Do Sol</td><td>Fa → el (pos 19)<br>Sol → el (pos 19)<br>Do → ? (pos 44)<br>Sol → ? (pos 44)</td><td>                   Fa Sol                   Do Sol</td></tr><tr><td>cielo-o. Bendito el que viene en nombre del</td><td>Lam Mim</td><td>Lam → cielo-o. (pos 0)<br>Mim → del (pos 40)</td><td> Lam                                    Mim</td></tr><tr><td>Señor. Hosanna en el cielo-o, hosanna en el</td><td>Fa Sol Do Sol</td><td>Fa → el (pos 18)<br>Sol → el (pos 18)<br>Do → el (pos 41)<br>Sol → ? (pos 43)</td><td>                  Fa Sol                 Do Sol</td></tr><tr><td>SANTO, SANTO, SANTO-O-O,</td><td>Do</td><td>Do → SANTO, (pos 0)</td><td> Do</td></tr><tr><td>SANTO ES EL SEÑOR.</td><td>Fa Sol Do</td><td>Fa → SANTO (pos 0)<br>Sol → ES (pos 6)<br>Do → SEÑOR. (pos 12)</td><td> Fa   Sol   Do</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Do
+**SANTO, SANTO, SANTO-O-O,**
+ Sol
+**SANTO ES EL SEÑOR,**
+                        Fa Sol
+**DIOS DEL UNIVERSO-O,**
+                      Do   Sol
+**DIOS DEL UNIVERSO-O (bis)
+ Lam                                      Mim
+** Llenos están el cielo y la tierra de tu
+
+                   Fa Sol                   Do Sol
+gloria. Hosanna en el cielo-o, hosanna en el
+ Lam                                    Mim
+cielo-o. Bendito el que viene en nombre del
+                  Fa Sol                 Do Sol
+Señor. Hosanna en el cielo-o, hosanna en el
+cielo-o. SANTO, SANTO,SANTO-O-O..
+
+ Do
+SANTO, SANTO, SANTO-O-O,
+ Fa   Sol   Do
+SANTO ES EL SEÑOR.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Mim&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 3 (&#x27;el&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;el&#x27;)</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 3 (&#x27;el&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;el&#x27;)</li></ul>
+</body>
+</html>

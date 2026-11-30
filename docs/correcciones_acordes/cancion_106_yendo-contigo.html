@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>YENDO CONTIGO</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>YENDO CONTIGO — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/yendo-contigo.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/yendo-contigo.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Re La Sim Fa#m
+Yendo contigo nada me inquieta</pre><pre>Sol Mim La La7
+marcho con paz y fuerza.</pre><pre>Re La Sim Fa#m
+Yendo contigo todo se espera</pre><pre>Sol La7 Re
+cada mañana en nueva</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Yendo contigo nada me inquieta</td><td>Re La Sim Fa#m</td><td>Re → Yendo (pos 0)<br>La → contigo (pos 6)<br>Sim → nada (pos 14)<br>Fa#m → inquieta (pos 22)</td><td> Re   La      Sim     Fa#m</td></tr><tr><td>marcho con paz y fuerza.</td><td>Sol Mim La La7</td><td>Sol → marcho (pos 0)<br>Mim → paz (pos 11)<br>La → fuerza. (pos 17)<br>La7 → ? (pos 24)</td><td> Sol       Mim   La     La7</td></tr><tr><td>Yendo contigo todo se espera</td><td>Re La Sim Fa#m</td><td>Re → Yendo (pos 0)<br>La → contigo (pos 6)<br>Sim → todo (pos 14)<br>Fa#m → espera (pos 22)</td><td> Re   La      Sim     Fa#m</td></tr><tr><td>cada mañana en nueva</td><td>Sol La7 Re</td><td>Sol → cada (pos 0)<br>La7 → mañana (pos 5)<br>Re → nueva (pos 15)</td><td> Sol La7       Re</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Re   La      Sim     Fa#m
+Yendo contigo nada me inquieta
+
+ Sol       Mim   La     La7
+marcho con paz y fuerza.
+
+ Re   La      Sim     Fa#m
+Yendo contigo todo se espera
+
+ Sol La7       Re
+cada mañana en nueva</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Mim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>acorde &#x27;La7&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

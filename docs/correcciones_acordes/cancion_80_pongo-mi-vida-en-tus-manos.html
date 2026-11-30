@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PONGO MI VIDA EN TUS MANOS</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>PONGO MI VIDA EN TUS MANOS — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/pongo-mi-vida-en-tus-manos.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/pongo-mi-vida-en-tus-manos.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Do Fa Do
+Pongo mi vida en tus manos,</pre><pre>Fa Sol
+Padre mío me abandono a ti.</pre><pre>Fa Mi Lam Fa
+Haz de mi lo que quieras</pre><pre>Do Rem Sol Sol7
+estoy dispuesto a aceptarlo todo... (3)</pre><pre>Fa Mi Lam Fa
+... con infinita confianza</pre><pre>Do Sol Do
+porque tú eres mi Padre.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Pongo mi vida en tus manos,</td><td>Do Fa Do</td><td>Do → Pongo (pos 0)<br>Fa → vida (pos 9)<br>Do → manos, (pos 21)</td><td> Do      Fa          Do</td></tr><tr><td>Padre mío me abandono a ti.</td><td>Fa Sol</td><td>Fa → abandono (pos 13)<br>Sol → ? (pos 27)</td><td>             Fa            Sol</td></tr><tr><td>Haz de mi lo que quieras</td><td>Fa Mi Lam Fa</td><td>Fa → Haz (pos 0)<br>Mi → mi (pos 7)<br>Lam → quieras (pos 17)<br>Fa → ? (pos 24)</td><td> Fa    Mi        Lam    Fa</td></tr><tr><td>estoy dispuesto a aceptarlo todo... (3)</td><td>Do Rem Sol Sol7</td><td>Do → dispuesto (pos 6)<br>Rem → aceptarlo (pos 18)<br>Sol → todo... (pos 28)<br>Sol7 → ? (pos 39)</td><td>      Do          Rem       Sol        Sol7</td></tr><tr><td>... con infinita confianza</td><td>Fa Mi Lam Fa</td><td>Fa → infinita (pos 8)<br>Mi → confianza (pos 17)<br>Lam → confianza (pos 17)<br>Fa → ? (pos 26)</td><td>        Fa       Mi Lam   Fa</td></tr><tr><td>porque tú eres mi Padre.</td><td>Do Sol Do</td><td>Do → tú (pos 7)<br>Sol → Padre. (pos 18)<br>Do → ? (pos 24)</td><td>       Do         Sol   Do</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Do      Fa          Do
+Pongo mi vida en tus manos,
+
+             Fa            Sol
+Padre mío me abandono a ti.
+
+ Fa    Mi        Lam    Fa
+Haz de mi lo que quieras
+
+      Do          Rem       Sol        Sol7
+estoy dispuesto a aceptarlo todo... (3)
+
+        Fa       Mi Lam   Fa
+... con infinita confianza
+
+       Do         Sol   Do
+porque tú eres mi Padre.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Mi&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 3 (&#x27;confianza&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;confianza&#x27;)</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

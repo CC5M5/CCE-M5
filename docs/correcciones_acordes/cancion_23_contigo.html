@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CONTIGO +</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>CONTIGO + — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/contigo.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/contigo.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Sol Lam7 Sol
+MÁS, CONTIGO MÁS, CONTIGO MÁS,</pre><pre>Do Re Sol
+ABRIENDO CAMINOS, MÁS</pre><pre>Lam7 Sol
+CONTIGO MÁS, CONTIGO MÁS</pre><pre>Do La7 Sol
+BUSCANDO SU VOLUNTAD</pre><pre>La7 Do
+CONTIGO MÁS, CONTIGO MÁS,</pre><pre>Re Sol
+CRECIENDO EN COMUNIDAD.</pre><pre>Sol Mim Fa Re
+Semilla de un sueño, Dios en el corazón de Calasanz:</pre><pre>Sol Re Do Re
+niños que juegan, jóvenes que son luz,</pre><pre>Sol Mim Fa Re
+manos abiertas que acogen con fuerza a quien busca su sitio.</pre><pre>Sol Re Do Re
+Nuestros talentos puestos en juego son para alumbrar</pre><pre>Lam7 Sol Solm7 Fa Re
+y en comunidad, vivir la entrega a los demás.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>MÁS, CONTIGO MÁS, CONTIGO MÁS,</td><td>Sol Lam7 Sol</td><td>Sol → MÁS, (pos 0)<br>Lam7 → MÁS, (pos 13)<br>Sol → MÁS, (pos 26)</td><td> Sol         Lam7         Sol</td></tr><tr><td>ABRIENDO CAMINOS, MÁS</td><td>Do Re Sol</td><td>Do → ABRIENDO (pos 0)<br>Re → CAMINOS, (pos 9)<br>Sol → MÁS (pos 18)</td><td> Do      Re       Sol</td></tr><tr><td>CONTIGO MÁS, CONTIGO MÁS</td><td>Lam7 Sol</td><td>Lam7 → MÁS, (pos 8)<br>Sol → MÁS (pos 21)</td><td>        Lam7         Sol</td></tr><tr><td>BUSCANDO SU VOLUNTAD</td><td>Do La7 Sol</td><td>Do → BUSCANDO (pos 0)<br>La7 → VOLUNTAD (pos 12)<br>Sol → VOLUNTAD (pos 12)</td><td> Do         La7 Sol</td></tr><tr><td>CONTIGO MÁS, CONTIGO MÁS,</td><td>La7 Do</td><td>La7 → MÁS, (pos 8)<br>Do → MÁS, (pos 21)</td><td>        La7          Do</td></tr><tr><td>CRECIENDO EN COMUNIDAD.</td><td>Re Sol</td><td>Re → CRECIENDO (pos 0)<br>Sol → COMUNIDAD. (pos 13)</td><td> Re          Sol</td></tr><tr><td>Semilla de un sueño, Dios en el corazón de Calasanz:</td><td>Sol Mim Fa Re</td><td>Sol → Semilla (pos 0)<br>Mim → Dios (pos 21)<br>Fa → de (pos 40)<br>Re → ? (pos 52)</td><td> Sol                 Mim                Fa          Re</td></tr><tr><td>niños que juegan, jóvenes que son luz,</td><td>Sol Re Do Re</td><td>Sol → niños (pos 0)<br>Re → jóvenes (pos 18)<br>Do → ? (pos 38)<br>Re → ? (pos 38)</td><td> Sol              Re                  Do Re</td></tr><tr><td>manos abiertas que acogen con fuerza a quien busca su sitio.</td><td>Sol Mim Fa Re</td><td>Sol → manos (pos 0)<br>Mim → acogen (pos 19)<br>Re → busca (pos 45)<br>Fa → ? (pos 60)</td><td> Sol               Mim                       Re             Fa</td></tr><tr><td>Nuestros talentos puestos en juego son para alumbrar</td><td>Sol Re Do Re</td><td>Sol → Nuestros (pos 0)<br>Re → puestos (pos 18)<br>Do → para (pos 39)<br>Re → ? (pos 52)</td><td> Sol              Re                   Do           Re</td></tr><tr><td>y en comunidad, vivir la entrega a los demás.</td><td>Lam7 Sol Solm7 Fa Re</td><td>Lam7 → y (pos 0)<br>Sol → comunidad, (pos 5)<br>Solm7 → vivir (pos 16)<br>Fa → demás. (pos 39)<br>Re → ? (pos 45)</td><td> Lam7 Sol       Solm7                  Fa    Re</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Sol         Lam7         Sol
+MÁS, CONTIGO MÁS, CONTIGO MÁS,
+
+ Do      Re       Sol
+ABRIENDO CAMINOS, MÁS
+
+        Lam7         Sol
+CONTIGO MÁS, CONTIGO MÁS
+
+ Do         La7 Sol
+BUSCANDO SU VOLUNTAD
+
+        La7          Do
+CONTIGO MÁS, CONTIGO MÁS,
+
+ Re          Sol
+CRECIENDO EN COMUNIDAD.
+
+ Sol                 Mim                Fa          Re
+Semilla de un sueño, Dios en el corazón de Calasanz:
+
+ Sol              Re                  Do Re
+niños que juegan, jóvenes que son luz,
+
+ Sol               Mim                       Re             Fa
+manos abiertas que acogen con fuerza a quien busca su sitio.
+
+ Sol              Re                   Do           Re
+Nuestros talentos puestos en juego son para alumbrar
+
+ Lam7 Sol       Solm7                  Fa    Re
+y en comunidad, vivir la entrega a los demás.
+
+MÁS, CONTIGO MÁS…
+
+Más que una escuela, familia donde encontrar sentido a la vida.
+
+No nos rendimos, el mundo hemos de cambiar.
+
+Todos sumamos, juntos podremos ser más fuertes que el miedo,
+
+romper el silencio, alzar nuestras voces hoy para anunciar:
+
+queremos un mundo en paz, en solidaridad.
+
+MÁS, CONTIGO MÁS… (bis)
+
+Queremos un mundo en paz, en solidaridad.
+
+MÁS, CONTIGO MÁS… (bis)</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>dos o más acordes sobre la palabra 2 (&#x27;VOLUNTAD&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;VOLUNTAD&#x27;)</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

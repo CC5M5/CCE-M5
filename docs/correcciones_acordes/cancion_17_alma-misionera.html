@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ALMA MISIONERA</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>ALMA MISIONERA — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/alma-misionera.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/alma-misionera.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Re La Sim Sol
+Señor, toma mi vida nueva</pre><pre>Re
+antes de que la espera</pre><pre>Do La
+desgaste años en mí.</pre><pre>Re La Sim Sol
+Estoy dispuesto a lo que quieras,</pre><pre>Re
+no importa lo que sea,</pre><pre>La Re La
+Tú llámame a servir.</pre><pre>Re La
+LLÉVAME DONDE LOS HOMBRES</pre><pre>Sim Sol
+NECESITEN TUS PALABRAS,</pre><pre>Re Do La
+NECESITEN MIS GANAS DE VIVIR;</pre><pre>Re La
+DONDE FALTE LA ESPERANZA,</pre><pre>Sim Sol
+DONDE FALTE LA ALEGRÍA</pre><pre>Re La Re
+SIMPLEMENTE POR NO SABER DE TI.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Señor, toma mi vida nueva</td><td>Re La Sim Sol</td><td>Re → Señor, (pos 0)<br>La → Señor, (pos 0)<br>Sim → nueva (pos 20)<br>Sol → ? (pos 25)</td><td> Re La              Sim  Sol</td></tr><tr><td>antes de que la espera</td><td>Re</td><td>Re → ? (pos 22)</td><td>                      Re</td></tr><tr><td>desgaste años en mí.</td><td>Do La</td><td>Do → ? (pos 20)<br>La → ? (pos 20)</td><td>                    Do La</td></tr><tr><td>Estoy dispuesto a lo que quieras,</td><td>Re La Sim Sol</td><td>Re → Estoy (pos 0)<br>La → quieras, (pos 25)<br>Sim → ? (pos 33)<br>Sol → ? (pos 33)</td><td> Re                      La      Sim Sol</td></tr><tr><td>no importa lo que sea,</td><td>Re</td><td>Re → ? (pos 22)</td><td>                      Re</td></tr><tr><td>Tú llámame a servir.</td><td>La Re La</td><td>La → Tú (pos 0)<br>Re → servir. (pos 13)<br>La → ? (pos 20)</td><td> La          Re     La</td></tr><tr><td>LLÉVAME DONDE LOS HOMBRES</td><td>Re La</td><td>Re → LLÉVAME (pos 0)<br>La → LOS (pos 14)</td><td> Re           La</td></tr><tr><td>NECESITEN TUS PALABRAS,</td><td>Sim Sol</td><td>Sim → NECESITEN (pos 0)<br>Sol → PALABRAS, (pos 14)</td><td> Sim          Sol</td></tr><tr><td>NECESITEN MIS GANAS DE VIVIR;</td><td>Re Do La</td><td>Re → NECESITEN (pos 0)<br>Do → VIVIR; (pos 23)<br>La → VIVIR; (pos 23)</td><td> Re                    Do La</td></tr><tr><td>DONDE FALTE LA ESPERANZA,</td><td>Re La</td><td>Re → FALTE (pos 6)<br>La → ESPERANZA, (pos 15)</td><td>      Re       La</td></tr><tr><td>DONDE FALTE LA ALEGRÍA</td><td>Sim Sol</td><td>Sim → ALEGRÍA (pos 15)<br>Sol → ? (pos 22)</td><td>               Sim    Sol</td></tr><tr><td>SIMPLEMENTE POR NO SABER DE TI.</td><td>Re La Re</td><td>Re → SIMPLEMENTE (pos 0)<br>La → SIMPLEMENTE (pos 0)<br>Re → ? (pos 31)</td><td> Re La                         Re</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Re La              Sim  Sol
+Señor, toma mi vida nueva
+
+                      Re
+antes de que la espera
+
+                    Do La
+desgaste años en mí.
+
+ Re                      La      Sim Sol
+Estoy dispuesto a lo que quieras,
+
+                      Re
+no importa lo que sea,
+
+ La          Re     La
+Tú llámame a servir.
+
+ Re           La
+LLÉVAME DONDE LOS HOMBRES
+
+ Sim          Sol
+NECESITEN TUS PALABRAS,
+
+ Re                    Do La
+NECESITEN MIS GANAS DE VIVIR;
+
+      Re       La
+DONDE FALTE LA ESPERANZA,
+
+               Sim    Sol
+DONDE FALTE LA ALEGRÍA
+
+ Re La                         Re
+SIMPLEMENTE POR NO SABER DE TI.
+
+Te doy mi corazón sincero
+
+para gritar sin miedo
+
+tu grandeza, Señor.
+
+Tendré mis manos sin cansancio,
+
+tu historia entre mis manos
+
+y fuerza en la oración
+
+Y así, en marcha iré cantando
+
+por calles predicando
+
+lo bello que es tu amor.
+
+Señor, tengo alma misionera
+
+condúceme a la tierra
+
+que tenga sed de Dios.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;Señor,&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Señor,&#x27;)</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sim&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; entre dos palabras; más cercano por centro -&gt; palabra 0</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 4 (&#x27;VIVIR;&#x27;)</li><li>dos o más acordes sobre la palabra 4 (&#x27;VIVIR;&#x27;)</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;SIMPLEMENTE&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;SIMPLEMENTE&#x27;)</li></ul>
+</body>
+</html>

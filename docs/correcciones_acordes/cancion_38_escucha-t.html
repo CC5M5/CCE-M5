@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ESCUCHA, TÚ</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>ESCUCHA, TÚ — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/escucha-tu.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/escucha-tu.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Re La Sim Sol
+Escucha tú la palabra de Dios,</pre><pre>Re Sim
+no sólo con tus oídos,</pre><pre>Mi La
+también con el corazón.</pre><pre>Re La Fa# Sol
+Escucha tú la palabra de Dios,</pre><pre>Re Sim Mim La Re
+y estate siempre atento a su voz.</pre><pre>La Sim Sol La Re
+Déjala entrar dentro de tu corazón,</pre><pre>La Sim Sol Re
+pásala a tu mente y a tu situación.</pre><pre>Fa#m Sim Sol Re
+Vívela, vívela, en tu realidad.</pre><pre>La Sim Sol Mi7 La
+Haz que por tu vida llegue a los demás.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Escucha tú la palabra de Dios,</td><td>Re La Sim Sol</td><td>Re → Escucha (pos 0)<br>La → Escucha (pos 0)<br>Sim → palabra (pos 14)<br>Sol → Dios, (pos 25)</td><td> Re La        Sim        Sol</td></tr><tr><td>no sólo con tus oídos,</td><td>Re Sim</td><td>Re → sólo (pos 3)<br>Sim → oídos, (pos 16)</td><td>   Re           Sim</td></tr><tr><td>también con el corazón.</td><td>Mi La</td><td>Mi → también (pos 0)<br>La → corazón. (pos 15)</td><td> Mi            La</td></tr><tr><td>Escucha tú la palabra de Dios,</td><td>Re La Fa# Sol</td><td>Re → Escucha (pos 0)<br>La → tú (pos 8)<br>Fa# → palabra (pos 14)<br>Sol → Dios, (pos 25)</td><td> Re     La    Fa#        Sol</td></tr><tr><td>y estate siempre atento a su voz.</td><td>Re Sim Mim La Re</td><td>Re → estate (pos 2)<br>Sim → siempre (pos 9)<br>Mim → atento (pos 17)<br>La → a (pos 24)<br>Re → voz. (pos 29)</td><td>  Re     Sim     Mim    La   Re</td></tr><tr><td>Déjala entrar dentro de tu corazón,</td><td>La Sim Sol La Re</td><td>La → Déjala (pos 0)<br>Sim → entrar (pos 7)<br>Sol → tu (pos 24)<br>La → corazón, (pos 27)<br>Re → ? (pos 35)</td><td> La    Sim              Sol La     Re</td></tr><tr><td>pásala a tu mente y a tu situación.</td><td>La Sim Sol Re</td><td>La → pásala (pos 0)<br>Sim → mente (pos 12)<br>Sol → y (pos 18)<br>Re → situación. (pos 25)</td><td> La         Sim   Sol    Re</td></tr><tr><td>Vívela, vívela, en tu realidad.</td><td>Fa#m Sim Sol Re</td><td>Fa#m → Vívela, (pos 0)<br>Sim → vívela, (pos 8)<br>Sol → vívela, (pos 8)<br>Re → realidad. (pos 22)</td><td> Fa#m   Sim Sol       Re</td></tr><tr><td>Haz que por tu vida llegue a los demás.</td><td>La Sim Sol Mi7 La</td><td>La → Haz (pos 0)<br>Sim → vida (pos 15)<br>Sol → llegue (pos 20)<br>Mi7 → demás. (pos 33)<br>La → ? (pos 39)</td><td> La            Sim  Sol          Mi7   La</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Re La        Sim        Sol
+Escucha tú la palabra de Dios,
+
+   Re           Sim
+no sólo con tus oídos,
+
+ Mi            La
+también con el corazón.
+
+ Re     La    Fa#        Sol
+Escucha tú la palabra de Dios,
+
+  Re     Sim     Mim    La   Re
+y estate siempre atento a su voz.
+
+ La    Sim              Sol La     Re
+Déjala entrar dentro de tu corazón,
+
+ La         Sim   Sol    Re
+pásala a tu mente y a tu situación.
+
+ Fa#m   Sim Sol       Re
+Vívela, vívela, en tu realidad.
+
+ La            Sim  Sol          Mi7   La
+Haz que por tu vida llegue a los demás.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>dos o más acordes sobre la palabra 0 (&#x27;Escucha&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Escucha&#x27;)</li><li>acorde &#x27;La&#x27; entre dos palabras; más cercano por centro -&gt; palabra 1</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>dos o más acordes sobre la palabra 1 (&#x27;vívela,&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;vívela,&#x27;)</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

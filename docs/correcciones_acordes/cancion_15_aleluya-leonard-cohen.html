@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ALELUYA (Leonard Cohen)</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>ALELUYA (Leonard Cohen) — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/aleluya-leonard-cohen.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/aleluya-leonard-cohen.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Sol Mim
+Quiero escuchar tu corazón,</pre><pre>Sol Mim
+conozco el sonido de tu voz,</pre><pre>Do Re Sol Re
+abrázame con tu palabra, Padre.</pre><pre>Sol Do Re
+Ayúdanos a comprender</pre><pre>Mim Do
+que hay tantas cosas por hacer,</pre><pre>Re Si7 Mim
+regálanos tus manos, aleluya.</pre><pre>Do Mim
+ALELUYA, ALELUYA,</pre><pre>Do Sol Re
+ALELUYA, ALELU…</pre><pre>Do Mim
+ALELUYA, ALELUYA,</pre><pre>Do Sol Re Sol
+ALELUYA, ALELUYA</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Quiero escuchar tu corazón,</td><td>Sol Mim</td><td>Sol → Quiero (pos 0)<br>Mim → corazón, (pos 19)</td><td> Sol               Mim</td></tr><tr><td>conozco el sonido de tu voz,</td><td>Sol Mim</td><td>Sol → conozco (pos 0)<br>Mim → de (pos 18)</td><td> Sol              Mim</td></tr><tr><td>abrázame con tu palabra, Padre.</td><td>Do Re Sol Re</td><td>Do → abrázame (pos 0)<br>Re → palabra, (pos 16)<br>Sol → Padre. (pos 25)<br>Re → ? (pos 31)</td><td> Do             Re       Sol   Re</td></tr><tr><td>Ayúdanos a comprender</td><td>Sol Do Re</td><td>Sol → Ayúdanos (pos 0)<br>Do → comprender (pos 11)<br>Re → comprender (pos 11)</td><td> Sol       Do Re</td></tr><tr><td>que hay tantas cosas por hacer,</td><td>Mim Do</td><td>Mim → hay (pos 4)<br>Do → por (pos 21)</td><td>    Mim              Do</td></tr><tr><td>regálanos tus manos, aleluya.</td><td>Re Si7 Mim</td><td>Re → regálanos (pos 0)<br>Si7 → manos, (pos 14)<br>Mim → aleluya. (pos 21)</td><td> Re           Si7    Mim</td></tr><tr><td>ALELUYA, ALELUYA,</td><td>Do Mim</td><td>Do → ALELUYA, (pos 0)<br>Mim → ALELUYA, (pos 9)</td><td> Do      Mim</td></tr><tr><td>ALELUYA, ALELU…</td><td>Do Sol Re</td><td>Do → ALELUYA, (pos 0)<br>Sol → ALELU… (pos 9)<br>Re → ALELU… (pos 9)</td><td> Do      Sol Re</td></tr><tr><td>ALELUYA, ALELUYA,</td><td>Do Mim</td><td>Do → ALELUYA, (pos 0)<br>Mim → ALELUYA, (pos 9)</td><td> Do      Mim</td></tr><tr><td>ALELUYA, ALELUYA</td><td>Do Sol Re Sol</td><td>Do → ALELUYA, (pos 0)<br>Sol → ALELUYA (pos 9)<br>Re → ALELUYA (pos 9)<br>Sol → ? (pos 16)</td><td> Do      Sol Re Sol</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Sol               Mim
+Quiero escuchar tu corazón,
+ Sol              Mim
+conozco el sonido de tu voz,
+ Do             Re       Sol   Re
+abrázame con tu palabra, Padre.
+ Sol       Do Re
+Ayúdanos a comprender
+    Mim              Do
+que hay tantas cosas por hacer,
+ Re           Si7    Mim
+regálanos tus manos, aleluya.
+ Do      Mim
+ALELUYA, ALELUYA,
+ Do      Sol Re
+ALELUYA, ALELU…
+ Do      Mim
+ALELUYA, ALELUYA,
+ Do      Sol Re Sol
+ALELUYA, ALELUYA</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 2 (&#x27;comprender&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;comprender&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;ALELU…&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;ALELU…&#x27;)</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 1 (&#x27;ALELUYA&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;ALELUYA&#x27;)</li></ul>
+</body>
+</html>

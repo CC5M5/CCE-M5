@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>NO PREGUNTÉIS PORQUÉ</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>NO PREGUNTÉIS PORQUÉ — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/no-pregunteis-porque.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/no-pregunteis-porque.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Re Sol La Re
+No preguntéis porqué, os lo pide el Señor.</pre><pre>Sim Mim La Re La
+Vamos hacia Jerusalén, ésta es su razón.</pre><pre>Re Sol La Re
+Porque debéis saber que es tiempo de amor.</pre><pre>Sim Mim La Re La
+Así nos lo ha dicho Él: ¡Alabad a Dios!</pre><pre>Re Sol La Re
+HOSANNA, HOSANNA,</pre><pre>Sim Mim
+GLORIA AL QUE VIENE</pre><pre>La Re La
+EN NOMBRE DEL SEÑOR (2).</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>No preguntéis porqué, os lo pide el Señor.</td><td>Re Sol La Re</td><td>Re → No (pos 0)<br>Sol → porqué, (pos 14)<br>La → os (pos 22)<br>Re → Señor. (pos 36)</td><td> Re           Sol     La            Re</td></tr><tr><td>Vamos hacia Jerusalén, ésta es su razón.</td><td>Sim Mim La Re La</td><td>Sim → Vamos (pos 0)<br>Mim → ésta (pos 23)<br>La → su (pos 31)<br>Re → ? (pos 40)<br>La → ? (pos 40)</td><td> Sim                   Mim     La       Re La</td></tr><tr><td>Porque debéis saber que es tiempo de amor.</td><td>Re Sol La Re</td><td>Re → Porque (pos 0)<br>Sol → es (pos 24)<br>La → tiempo (pos 27)<br>Re → amor. (pos 37)</td><td> Re                     Sol La       Re</td></tr><tr><td>Así nos lo ha dicho Él: ¡Alabad a Dios!</td><td>Sim Mim La Re La</td><td>Sim → Así (pos 0)<br>Mim → Él: (pos 20)<br>La → a (pos 32)<br>Re → ? (pos 39)<br>La → ? (pos 39)</td><td> Sim                Mim         La     Re La</td></tr><tr><td>HOSANNA, HOSANNA,</td><td>Re Sol La Re</td><td>Re → HOSANNA, (pos 0)<br>Sol → HOSANNA, (pos 0)<br>La → HOSANNA, (pos 0)<br>Re → HOSANNA, (pos 9)</td><td> Re Sol La Re</td></tr><tr><td>GLORIA AL QUE VIENE</td><td>Sim Mim</td><td>Sim → GLORIA (pos 0)<br>Mim → VIENE (pos 14)</td><td> Sim          Mim</td></tr><tr><td>EN NOMBRE DEL SEÑOR (2).</td><td>La Re La</td><td>La → NOMBRE (pos 3)<br>Re → SEÑOR (pos 14)<br>La → SEÑOR (pos 14)</td><td>   La         Re La</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Re           Sol     La            Re
+No preguntéis porqué, os lo pide el Señor.
+
+ Sim                   Mim     La       Re La
+Vamos hacia Jerusalén, ésta es su razón.
+
+ Re                     Sol La       Re
+Porque debéis saber que es tiempo de amor.
+
+ Sim                Mim         La     Re La
+Así nos lo ha dicho Él: ¡Alabad a Dios!
+
+ Re Sol La Re
+HOSANNA, HOSANNA,
+
+ Sim          Mim
+GLORIA AL QUE VIENE
+
+   La         Re La
+EN NOMBRE DEL SEÑOR (2).
+
+Hoy me has hecho llorar, pobre Jerusalén.
+
+No pierdas la oportunidad que te da tu Dios.
+
+Ya no temas Sión, mira tu rey está aquí,
+
+Y su llanto convertirá en sonrisa y perdón.
+
+Cómo hacemos callar, si es un canto de amor,
+
+Y hasta las piedras gritarán: ¡Alabad a Dios!</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;HOSANNA,&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;HOSANNA,&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;HOSANNA,&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;SEÑOR&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;SEÑOR&#x27;)</li></ul>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>VEN, NO APARTES DE MI LOS OJOS</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>VEN, NO APARTES DE MI LOS OJOS — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/ven-no-apartes-de-mi-los-ojos.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/ven-no-apartes-de-mi-los-ojos.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Do Sol
+Ven, no apartes de mí los ojos.</pre><pre>Fa Do Sol7
+Te llamo a ti, te necesito</pre><pre>Lam Fa
+para que se cumpla en el mundo</pre><pre>Sol Do
+el plan de mi Padre.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Ven, no apartes de mí los ojos.</td><td>Do Sol</td><td>Do → Ven, (pos 0)<br>Sol → mí (pos 19)</td><td> Do                Sol</td></tr><tr><td>Te llamo a ti, te necesito</td><td>Fa Do Sol7</td><td>Fa → llamo (pos 3)<br>Do → necesito (pos 18)<br>Sol7 → ? (pos 26)</td><td>   Fa             Do      Sol7</td></tr><tr><td>para que se cumpla en el mundo</td><td>Lam Fa</td><td>Lam → para (pos 0)<br>Fa → mundo (pos 25)</td><td> Lam                     Fa</td></tr><tr><td>el plan de mi Padre.</td><td>Sol Do</td><td>Sol → plan (pos 3)<br>Do → Padre. (pos 14)</td><td>   Sol        Do</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Do                Sol
+Ven, no apartes de mí los ojos.
+
+   Fa             Do      Sol7
+Te llamo a ti, te necesito
+
+ Lam                     Fa
+para que se cumpla en el mundo
+
+   Sol        Do
+el plan de mi Padre.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

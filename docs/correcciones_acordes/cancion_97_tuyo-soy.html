@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>TUYO SOY</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>TUYO SOY — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/tuyo-soy.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/tuyo-soy.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Do Lam Do Lam
+Yo no soy nada y del polvo nací,</pre><pre>Do Fa Sol Sol7
+pero Tú me amas y moriste por mí.</pre><pre>Do Lam Do Lam
+Ante tu cruz sólo puedo exclamar:</pre><pre>Do Sol Sol7
+“Tuyo soy, tuyo soy.”</pre><pre>Do Lam
+TOMA MIS MANOS, TE PIDO.</pre><pre>Rem Sol
+TOMA MIS LABIOS, TE AMO.</pre><pre>Do Lam
+TOMA MI VIDA, OH PADRE;</pre><pre>Rem Sol Do
+TUYO SOY, TUYO SOY.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Yo no soy nada y del polvo nací,</td><td>Do Lam Do Lam</td><td>Do → Yo (pos 0)<br>Lam → nada (pos 10)<br>Do → polvo (pos 21)<br>Lam → ? (pos 32)</td><td> Do       Lam        Do         Lam</td></tr><tr><td>pero Tú me amas y moriste por mí.</td><td>Do Fa Sol Sol7</td><td>Do → pero (pos 0)<br>Fa → amas (pos 11)<br>Sol → moriste (pos 18)<br>Sol7 → ? (pos 33)</td><td> Do        Fa     Sol            Sol7</td></tr><tr><td>Ante tu cruz sólo puedo exclamar:</td><td>Do Lam Do Lam</td><td>Do → Ante (pos 0)<br>Lam → cruz (pos 8)<br>Do → puedo (pos 18)<br>Lam → ? (pos 33)</td><td> Do     Lam       Do             Lam</td></tr><tr><td>“Tuyo soy, tuyo soy.”</td><td>Do Sol Sol7</td><td>Do → soy, (pos 6)<br>Sol → soy.” (pos 16)<br>Sol7 → ? (pos 21)</td><td>      Do        Sol  Sol7</td></tr><tr><td>TOMA MIS MANOS, TE PIDO.</td><td>Do Lam</td><td>Do → MANOS, (pos 9)<br>Lam → PIDO. (pos 19)</td><td>         Do        Lam</td></tr><tr><td>TOMA MIS LABIOS, TE AMO.</td><td>Rem Sol</td><td>Rem → LABIOS, (pos 9)<br>Sol → AMO. (pos 20)</td><td>         Rem        Sol</td></tr><tr><td>TOMA MI VIDA, OH PADRE;</td><td>Do Lam</td><td>Do → VIDA, (pos 8)<br>Lam → PADRE; (pos 17)</td><td>        Do       Lam</td></tr><tr><td>TUYO SOY, TUYO SOY.</td><td>Rem Sol Do</td><td>Rem → TUYO (pos 0)<br>Sol → TUYO (pos 10)<br>Do → SOY. (pos 15)</td><td> Rem      Sol  Do</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Do       Lam        Do         Lam
+Yo no soy nada y del polvo nací,
+
+ Do        Fa     Sol            Sol7
+pero Tú me amas y moriste por mí.
+
+ Do     Lam       Do             Lam
+Ante tu cruz sólo puedo exclamar:
+
+      Do        Sol  Sol7
+“Tuyo soy, tuyo soy.”
+
+         Do        Lam
+TOMA MIS MANOS, TE PIDO.
+
+         Rem        Sol
+TOMA MIS LABIOS, TE AMO.
+
+        Do       Lam
+TOMA MI VIDA, OH PADRE;
+
+ Rem      Sol  Do
+TUYO SOY, TUYO SOY.
+
+Cuando de rodillas yo te miro, Jesús,
+
+veo tu grandeza y mi pequeñez.
+
+Qué puedo darte yo, sólo mi ser;
+
+tuyo soy, tuyo soy.
+
+TOMA MIS MANOS, TE PIDO…</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li></ul>
+</body>
+</html>
