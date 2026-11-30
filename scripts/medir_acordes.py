@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Medir posiciones de acordes y palabras en la página original.
+r"""Medir posiciones de acordes y palabras en la página original.
 
 Carga la página viva en Chromium headless y usa getBoundingClientRect + Range
 para medir las coordenadas x de cada acorde y cada palabra de cada línea de
@@ -267,8 +267,8 @@ def main() -> int:
                     page.screenshot(path=str(shot), full_page=True)
                 print(
                     f"  -> {len(data['lines'])} líneas: "
-                    f"{sum(1 for l in data['lines'] if l['type']=='chords')} acordes, "
-                    f"{sum(1 for l in data['lines'] if l['type']=='lyrics')} letra",
+                    f"{sum(1 for linea in data['lines'] if linea['type']=='chords')} acordes, "
+                    f"{sum(1 for linea in data['lines'] if linea['type']=='lyrics')} letra",
                     flush=True,
                 )
             except Exception as exc:  # noqa: BLE001

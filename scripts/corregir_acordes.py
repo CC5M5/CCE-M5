@@ -136,12 +136,7 @@ def _agrupar_entradas(entradas):
                 current["letra_entrada"] = e
                 bloques.append(current)
                 current = None
-        elif e["tipo"] == "acordes_letra":
-            if current is not None:
-                current["letra_entrada"] = None
-                bloques.append(current)
-                current = None
-        elif e["tipo"] == "sección":
+        elif e["tipo"] == "acordes_letra" or e["tipo"] == "sección":
             if current is not None:
                 current["letra_entrada"] = None
                 bloques.append(current)
@@ -270,12 +265,12 @@ def _mapear_chords(chord_names, measured_chords, measured_words, clean_letra, pa
     # Marcar: dos o más acordes sobre la misma palabra.
     word_counts = Counter()
     for p in positions:
-        for ti, (s, e) in enumerate(clean_tokens):
+        for ti, (s, _e) in enumerate(clean_tokens):
             if s == p["char_pos"]:
                 word_counts[ti] += 1
                 break
     for p in positions:
-        for ti, (s, e) in enumerate(clean_tokens):
+        for ti, (s, _e) in enumerate(clean_tokens):
             if s == p["char_pos"]:
                 if word_counts[ti] > 1:
                     ambiguities.append(f"dos o más acordes sobre la palabra {ti} ('{clean_words[ti]}')")
@@ -328,10 +323,9 @@ def procesar_cancion(letra_con_acordes, data, titulo=""):
     # 1. Detectar y separar el título (primera línea que coincide con el título).
     titulo_texto = None
     start = 0
-    if titulo and lineas_limpias:
-        if _normalizar(lineas_limpias[0]) == _normalizar(titulo.strip()):
-            titulo_texto = lineas_limpias[0]
-            start = 1
+    if titulo and lineas_limpias and _normalizar(lineas_limpias[0]) == _normalizar(titulo.strip()):
+        titulo_texto = lineas_limpias[0]
+        start = 1
 
     # 2. Extraer líneas de letra y de acordes (en orden) y las estrofas
     #    (secuencias de líneas continuas separadas por líneas vacías/secciones).
@@ -340,11 +334,7 @@ def procesar_cancion(letra_con_acordes, data, titulo=""):
     stanzas = []       # lista de (first_lyric_idx, last_lyric_idx) en lyric_lines
     stanza_current = None
     for linea in lineas_limpias[start:]:
-        if not linea.strip():
-            if stanza_current is not None:
-                stanzas.append(stanza_current)
-                stanza_current = None
-        elif linea.strip().startswith("[") and linea.strip().endswith("]"):
+        if not linea.strip() or linea.strip().startswith("[") and linea.strip().endswith("]"):
             if stanza_current is not None:
                 stanzas.append(stanza_current)
                 stanza_current = None
@@ -361,12 +351,12 @@ def procesar_cancion(letra_con_acordes, data, titulo=""):
 
     # 3. Líneas de la página (en orden).
     page_lines = data["lines"]
-    page_lyric_lines = [l for l in page_lines if l["type"] == "lyrics"]
-    page_chord_lines = [l for l in page_lines if l["type"] == "chords"]
+    page_lyric_lines = [linea for linea in page_lines if linea["type"] == "lyrics"]
+    page_chord_lines = [linea for linea in page_lines if linea["type"] == "chords"]
 
     # 4. Stream de palabras de la letra (BD vs página).
     db_lyric_words = [w for line in lyric_lines for w in re.findall(r"\S+", line)]
-    page_lyric_words = [w for l in page_lyric_lines for w in (ww["text"] for ww in l["words"])]
+    page_lyric_words = [w for linea in page_lyric_lines for w in (ww["text"] for ww in linea["words"])]
     if _normalizar(" ".join(db_lyric_words)) != _normalizar(" ".join(page_lyric_words)):
         errors.append(
             "el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)"
@@ -376,7 +366,7 @@ def procesar_cancion(letra_con_acordes, data, titulo=""):
     # 5. Stream de acordes (BD vs página). Se excluyen los grupos entre paréntesis
     #    (marcadores de repetición), igual que en la medición.
     db_chord_words = [c for line in chord_lines for c in _chords_sin_parentes(line, parser)]
-    page_chord_words = [c["text"] for l in page_chord_lines for c in l["chords"]]
+    page_chord_words = [c["text"] for linea in page_chord_lines for c in linea["chords"]]
     if _normalizar(" ".join(db_chord_words)) != _normalizar(" ".join(page_chord_words)):
         errors.append(
             "los acordes no coinciden con la medición (no se puede normalizar la estructura)"
@@ -387,29 +377,29 @@ def procesar_cancion(letra_con_acordes, data, titulo=""):
     #    Se fusionan líneas de acordes consecutivas (sin línea de letra entre ellas).
     pairs_page = []
     current_chord = None
-    for l in page_lines:
-        if l["type"] == "chords":
+    for linea in page_lines:
+        if linea["type"] == "chords":
             if current_chord is None:
-                current_chord = {"chords": list(l["chords"])}
+                current_chord = {"chords": list(linea["chords"])}
             else:
-                current_chord["chords"].extend(l["chords"])
-        elif l["type"] == "lyrics":
-            pairs_page.append((current_chord, l))
+                current_chord["chords"].extend(linea["chords"])
+        elif linea["type"] == "lyrics":
+            pairs_page.append((current_chord, linea))
             current_chord = None
 
     # 7. Rangos de índice en los streams.
     page_lyric_ranges = []
     idx = 0
-    for l in page_lyric_lines:
-        n = len(l["words"])
+    for linea in page_lyric_lines:
+        n = len(linea["words"])
         page_lyric_ranges.append((idx, idx + n))
         idx += n
 
     merged_chord_lines = [p[0] for p in pairs_page if p[0] is not None]
     page_chord_ranges = []
     idx = 0
-    for l in merged_chord_lines:
-        n = len(l["chords"])
+    for linea in merged_chord_lines:
+        n = len(linea["chords"])
         page_chord_ranges.append((idx, idx + n))
         idx += n
 
@@ -525,7 +515,8 @@ def main() -> int:
     conn.row_factory = sqlite3.Row
     songs = get_songs(conn, [int(x) for x in args.ids.split(",")] if args.ids else None)
 
-    medidas = json.load(open(args.medidas, encoding="utf-8"))
+    with open(args.medidas, encoding="utf-8") as medidas_file:
+        medidas = json.load(medidas_file)
     medidas_by_id = {m["id"]: m for m in medidas}
 
     results = []
@@ -573,17 +564,17 @@ def _aplicar(results, conn):
         html_visual = parser.generar_html_visual(estructura)
         tono = parser.detectar_tono(estructura)
         letra_sin_acordes = "\n".join(
-            l.letra for l in estructura if l.tipo in ("letra", "acordes_letra")
+            linea.letra for linea in estructura if linea.tipo in ("letra", "acordes_letra")
         )
         estructura_json = json.dumps(
             [
                 {
-                    "tipo": l.tipo,
-                    "acordes": [{"acorde": a.acorde, "posicion": a.posicion} for a in l.acordes],
-                    "letra": l.letra,
-                    "texto": l.texto,
+                    "tipo": linea.tipo,
+                    "acordes": [{"acorde": a.acorde, "posicion": a.posicion} for a in linea.acordes],
+                    "letra": linea.letra,
+                    "texto": linea.texto,
                 }
-                for l in estructura
+                for linea in estructura
             ],
             ensure_ascii=False,
         )
