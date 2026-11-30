@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PADRE NUESTRO (Gallego)</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>PADRE NUESTRO (Gallego) — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/padre-nuestro-gallego.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/padre-nuestro-gallego.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Sol
+En el mar he oído hoy</pre><pre>Mim
+Señor tu voz que me llamó</pre><pre>Do Lam
+y me pidió que me entregara</pre><pre>Re Re7
+a mis hermanos.</pre><pre>Sol
+PADRE NUESTRO EN TI CREEMOS,</pre><pre>Mim
+PADRE NUESTRO TE OFRECEMOS,</pre><pre>Do Lam
+PADRE NUESTRO NUESTRAS MANOS</pre><pre>Re Re7
+DE HERMANOS.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>En el mar he oído hoy</td><td>Sol</td><td>Sol → mar (pos 6)</td><td>      Sol</td></tr><tr><td>Señor tu voz que me llamó</td><td>Mim</td><td>Mim → voz (pos 9)</td><td>         Mim</td></tr><tr><td>y me pidió que me entregara</td><td>Do Lam</td><td>Do → pidió (pos 5)<br>Lam → entregara (pos 18)</td><td>     Do           Lam</td></tr><tr><td>a mis hermanos.</td><td>Re Re7</td><td>Re → hermanos. (pos 6)<br>Re7 → ? (pos 15)</td><td>      Re       Re7</td></tr><tr><td>PADRE NUESTRO EN TI CREEMOS,</td><td>Sol</td><td>Sol → NUESTRO (pos 6)</td><td>      Sol</td></tr><tr><td>PADRE NUESTRO TE OFRECEMOS,</td><td>Mim</td><td>Mim → NUESTRO (pos 6)</td><td>      Mim</td></tr><tr><td>PADRE NUESTRO NUESTRAS MANOS</td><td>Do Lam</td><td>Do → NUESTRO (pos 6)<br>Lam → MANOS (pos 23)</td><td>      Do               Lam</td></tr><tr><td>DE HERMANOS.</td><td>Re Re7</td><td>Re → HERMANOS. (pos 3)<br>Re7 → ? (pos 12)</td><td>   Re       Re7</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo">      Sol
+En el mar he oído hoy
+
+         Mim
+Señor tu voz que me llamó
+
+     Do           Lam
+y me pidió que me entregara
+
+      Re       Re7
+a mis hermanos.
+
+Esa voz me transformó,
+
+mi vida entera ya cambió,
+
+y sólo pienso ahora Señor
+
+en repetirte:
+
+      Sol
+PADRE NUESTRO EN TI CREEMOS,
+
+      Mim
+PADRE NUESTRO TE OFRECEMOS,
+
+      Do               Lam
+PADRE NUESTRO NUESTRAS MANOS
+
+   Re       Re7
+DE HERMANOS.
+
+Cuando vaya a otro lugar
+
+tendré Señor que abandonar
+
+a mi familia a mis amigos
+
+por seguirte.
+
+Pero sé que así algún día
+
+podré enseñar tu verdad,
+
+ir a mi hermano y junto a él
+
+yo repetirte.
+
+PADRE NUESTRO…</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>acorde &#x27;Re7&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re7&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

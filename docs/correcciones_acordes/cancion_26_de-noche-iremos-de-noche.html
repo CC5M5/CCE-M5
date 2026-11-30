@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DE NOCHE IREMOS DE NOCHE</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>DE NOCHE IREMOS DE NOCHE — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/de-noche-iremos-de-noche.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/de-noche-iremos-de-noche.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Rem Sib Lam Solm La
+De noche iremos, de noche, que para encontrar la fuente,</pre><pre>Rem Do Fa La La Rem La
+Sólo la sed nos alumbra, sólo la sed nos alumbra.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>De noche iremos, de noche, que para encontrar la fuente,</td><td>Rem Sib Lam Solm La</td><td>Rem → De (pos 0)<br>Sib → de (pos 17)<br>Solm → encontrar (pos 36)<br>Lam → ? (pos 56)<br>La → ? (pos 56)</td><td> Rem             Sib                Solm                Lam La</td></tr><tr><td>Sólo la sed nos alumbra, sólo la sed nos alumbra.</td><td>Rem Do Fa La La Rem La</td><td>Rem → Sólo (pos 0)<br>Do → sed (pos 8)<br>Fa → alumbra, (pos 16)<br>La → alumbra, (pos 16)<br>La → sólo (pos 25)<br>Rem → sed (pos 33)<br>La → alumbra. (pos 41)</td><td> Rem    Do      Fa La    La      Rem     La</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Rem             Sib                Solm                Lam La
+De noche iremos, de noche, que para encontrar la fuente,
+
+ Rem    Do      Fa La    La      Rem     La
+Sólo la sed nos alumbra, sólo la sed nos alumbra.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; entre dos palabras; más cercano por centro -&gt; palabra 5</li><li>dos o más acordes sobre la palabra 4 (&#x27;alumbra,&#x27;)</li><li>dos o más acordes sobre la palabra 4 (&#x27;alumbra,&#x27;)</li></ul>
+</body>
+</html>

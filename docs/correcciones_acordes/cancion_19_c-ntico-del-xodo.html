@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CÁNTICO DEL ÉXODO</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>CÁNTICO DEL ÉXODO — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/cantico-del-exodo.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/cantico-del-exodo.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Re Sol Re La Re
+MI FUERZA Y MI PODER ES EL SEÑOR, EL ES MI SALVACIÓN (2).</pre><pre>Sim Sol La Re
+El es mi Dios, yo lo alabaré, el Dios de mis padres yo lo ensalzaré (2)</pre><pre>Sol La Sol Re
+Cantare al Señor, sublime es su victoria.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>MI FUERZA Y MI PODER ES EL SEÑOR, EL ES MI SALVACIÓN (2).</td><td>Re Sol Re La Re</td><td>Re → FUERZA (pos 3)<br>Sol → EL (pos 34)<br>Re → SALVACIÓN (pos 43)<br>La → (2). (pos 53)<br>Re → ? (pos 57)</td><td>   Re                             Sol      Re        La  Re</td></tr><tr><td>El es mi Dios, yo lo alabaré, el Dios de mis padres yo lo ensalzaré (2)</td><td>Sim Sol La Re</td><td>Sim → Dios, (pos 9)<br>Sol → el (pos 30)<br>La → ? (pos 71)<br>Re → ? (pos 71)</td><td>         Sim                  Sol                                      La Re</td></tr><tr><td>Cantare al Señor, sublime es su victoria.</td><td>Sol La Sol Re</td><td>Sol → Cantare (pos 0)<br>La → Señor, (pos 11)<br>Sol → victoria. (pos 32)<br>Re → victoria. (pos 32)</td><td> Sol       La                   Sol Re</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo">   Re                             Sol      Re        La  Re
+MI FUERZA Y MI PODER ES EL SEÑOR, EL ES MI SALVACIÓN (2).
+
+         Sim                  Sol                                      La Re
+El es mi Dios, yo lo alabaré, el Dios de mis padres yo lo ensalzaré (2)
+
+ Sol       La                   Sol Re
+Cantare al Señor, sublime es su victoria.
+
+Cuando soplaste las aguas se pararon,
+
+Las corrientes se alzaron como un dique (2)
+
+Las olas se cuajaron en el mar.
+
+Extendiste tu diestra, se los trago la tierra,
+
+Guiaste a tu pueblo hasta tu Santa Morada (2)
+
+Lo introduce y lo plantas en el monte del Señor.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 8</li><li>acorde &#x27;La&#x27; entre dos palabras; más cercano por centro -&gt; palabra 12</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 6 (&#x27;victoria.&#x27;)</li><li>dos o más acordes sobre la palabra 6 (&#x27;victoria.&#x27;)</li></ul>
+</body>
+</html>

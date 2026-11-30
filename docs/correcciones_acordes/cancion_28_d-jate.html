@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DÉJATE</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>DÉJATE — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/dejate.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/dejate.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Do Fa
+Hace ya tiempo que comprendí:</pre><pre>Do Lam
+Tú me buscaste en todas partes.</pre><pre>Rem Fa
+La llama que un día empezó a fallar,</pre><pre>Sol Sol7
+Tú no dejaste se apagase.</pre><pre>Do Fa
+Yo lo contemplo y digo ¿qué será?</pre><pre>Do Lam
+Será que estaba equivocado.</pre><pre>Rem Fa
+Y he descubierto que este loco está</pre><pre>Sol Sol7
+de amor muriendo porque le ame.</pre><pre>Sol7
+Y TÚ ME DICES:</pre><pre>Do Sol Fa Sol Lam Mim
+DÉJATE, QUE TE CONSUMA ESTE FUEGO</pre><pre>Fa Sol Lam Mim
+NO APAGUES YA MÁS ESTA HOGUERA</pre><pre>Fa Rem Sol Sol7
+DONDE NO HAY FUEGO NO HABRÁ LUZ.</pre><pre>Do Sol Fa Sol
+CRÉEME QUE ESTOY CLAVADO</pre><pre>Lam Mim
+PORQUE TE AMO,</pre><pre>Fa Sol Lam Mim
+NO ENCONTRARÁS EN OTRO LADO</pre><pre>Fa Sol Do
+QUIEN QUIERA YA MORIR POR TI.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Hace ya tiempo que comprendí:</td><td>Do Fa</td><td>Do → Hace (pos 0)<br>Fa → ? (pos 29)</td><td> Do                          Fa</td></tr><tr><td>Tú me buscaste en todas partes.</td><td>Do Lam</td><td>Do → partes. (pos 24)<br>Lam → ? (pos 31)</td><td>                        Do     Lam</td></tr><tr><td>La llama que un día empezó a fallar,</td><td>Rem Fa</td><td>Rem → a (pos 27)<br>Fa → ? (pos 36)</td><td>                           Rem      Fa</td></tr><tr><td>Tú no dejaste se apagase.</td><td>Sol Sol7</td><td>Sol → apagase. (pos 17)<br>Sol7 → ? (pos 25)</td><td>                 Sol     Sol7</td></tr><tr><td>Yo lo contemplo y digo ¿qué será?</td><td>Do Fa</td><td>Do → ¿qué (pos 23)<br>Fa → ? (pos 33)</td><td>                       Do        Fa</td></tr><tr><td>Será que estaba equivocado.</td><td>Do Lam</td><td>Do → equivocado. (pos 16)<br>Lam → ? (pos 27)</td><td>                Do         Lam</td></tr><tr><td>Y he descubierto que este loco está</td><td>Rem Fa</td><td>Rem → loco (pos 26)<br>Fa → ? (pos 35)</td><td>                          Rem      Fa</td></tr><tr><td>de amor muriendo porque le ame.</td><td>Sol Sol7</td><td>Sol → ame. (pos 27)<br>Sol7 → ? (pos 31)</td><td>                           Sol Sol7</td></tr><tr><td>Y TÚ ME DICES:</td><td>Sol7</td><td>Sol7 → Y (pos 0)</td><td> Sol7</td></tr><tr><td>DÉJATE, QUE TE CONSUMA ESTE FUEGO</td><td>Do Sol Fa Sol Lam Mim</td><td>Do → DÉJATE, (pos 0)<br>Sol → DÉJATE, (pos 0)<br>Fa → DÉJATE, (pos 0)<br>Sol → CONSUMA (pos 15)<br>Lam → FUEGO (pos 28)<br>Mim → FUEGO (pos 28)</td><td> Do Sol Fa     Sol          Lam Mim</td></tr><tr><td>NO APAGUES YA MÁS ESTA HOGUERA</td><td>Fa Sol Lam Mim</td><td>Fa → NO (pos 0)<br>Sol → YA (pos 11)<br>Lam → HOGUERA (pos 23)<br>Mim → HOGUERA (pos 23)</td><td> Fa        Sol         Lam Mim</td></tr><tr><td>DONDE NO HAY FUEGO NO HABRÁ LUZ.</td><td>Fa Rem Sol Sol7</td><td>Fa → DONDE (pos 0)<br>Rem → FUEGO (pos 13)<br>Sol → LUZ. (pos 28)<br>Sol7 → ? (pos 32)</td><td> Fa          Rem            Sol Sol7</td></tr><tr><td>CRÉEME QUE ESTOY CLAVADO</td><td>Do Sol Fa Sol</td><td>Do → CRÉEME (pos 0)<br>Sol → CRÉEME (pos 0)<br>Fa → CRÉEME (pos 0)<br>Sol → CLAVADO (pos 17)</td><td> Do Sol Fa       Sol</td></tr><tr><td>PORQUE TE AMO,</td><td>Lam Mim</td><td>Lam → TE (pos 7)<br>Mim → AMO, (pos 10)</td><td>       Lam Mim</td></tr><tr><td>NO ENCONTRARÁS EN OTRO LADO</td><td>Fa Sol Lam Mim</td><td>Fa → NO (pos 0)<br>Sol → ENCONTRARÁS (pos 3)<br>Lam → LADO (pos 23)<br>Mim → LADO (pos 23)</td><td> Fa Sol                Lam Mim</td></tr><tr><td>QUIEN QUIERA YA MORIR POR TI.</td><td>Fa Sol Do</td><td>Fa → QUIEN (pos 0)<br>Sol → YA (pos 13)<br>Do → TI. (pos 26)</td><td> Fa          Sol          Do</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Do                          Fa
+Hace ya tiempo que comprendí:
+
+                        Do     Lam
+Tú me buscaste en todas partes.
+
+                           Rem      Fa
+La llama que un día empezó a fallar,
+
+                 Sol     Sol7
+Tú no dejaste se apagase.
+
+                       Do        Fa
+Yo lo contemplo y digo ¿qué será?
+
+                Do         Lam
+Será que estaba equivocado.
+
+                          Rem      Fa
+Y he descubierto que este loco está
+
+                           Sol Sol7
+de amor muriendo porque le ame.
+
+Yo no he querido saber más
+
+de la locura que me late.
+
+Pero la fiebre quiere regresar
+
+y Él no dejó de predicarme.
+
+ Sol7
+Y TÚ ME DICES:
+
+ Do Sol Fa     Sol          Lam Mim
+DÉJATE, QUE TE CONSUMA ESTE FUEGO
+
+ Fa        Sol         Lam Mim
+NO APAGUES YA MÁS ESTA HOGUERA
+
+ Fa          Rem            Sol Sol7
+DONDE NO HAY FUEGO NO HABRÁ LUZ.
+
+ Do Sol Fa       Sol
+CRÉEME QUE ESTOY CLAVADO
+
+       Lam Mim
+PORQUE TE AMO,
+
+ Fa Sol                Lam Mim
+NO ENCONTRARÁS EN OTRO LADO
+
+ Fa          Sol          Do
+QUIEN QUIERA YA MORIR POR TI.
+
+No tengas miedo, no te dejaré,
+
+las veces que tú me reclames.
+
+Yo gozo al ver que quieres regresar,
+
+déjame que Yo te levante.
+
+Señor no ves que quiero regresar,
+
+pero me pesa mi pasado.
+
+Acaso pides lo que no sé dar.
+
+El tiempo me ha limpiado el alma.
+
+Tanto he besado el suelo ¿no lo ves?,
+
+mis manos se han cerrado tanto.
+
+No te preocupes te rescataré
+
+Mi vida cambio por la tuya.
+
+Y TÚ ME DICES:
+
+DÉJATE…
+
+DÉJATE QUE TE CONSUMA ESTE FUEGO
+
+NO APAGUES YA MÁS ESTA HOGUERA
+
+QUE YO ENCENDÍ EN TU CORAZÓN.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;DÉJATE,&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;DÉJATE,&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;DÉJATE,&#x27;)</li><li>dos o más acordes sobre la palabra 5 (&#x27;FUEGO&#x27;)</li><li>dos o más acordes sobre la palabra 5 (&#x27;FUEGO&#x27;)</li><li>dos o más acordes sobre la palabra 5 (&#x27;HOGUERA&#x27;)</li><li>dos o más acordes sobre la palabra 5 (&#x27;HOGUERA&#x27;)</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;CRÉEME&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;CRÉEME&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;CRÉEME&#x27;)</li><li>dos o más acordes sobre la palabra 4 (&#x27;LADO&#x27;)</li><li>dos o más acordes sobre la palabra 4 (&#x27;LADO&#x27;)</li></ul>
+</body>
+</html>

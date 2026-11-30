@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PREPARAD EL CAMINO</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>PREPARAD EL CAMINO — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://ccem5music.blogspot.com/p/preparad-el-camino.html" target="_blank">https://ccem5music.blogspot.com/p/preparad-el-camino.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>SOL Lam Sim DO RE7
+PREPARAD EL CAMINO AL SEÑOR</pre><pre>SOL Lam Sim DO RE7 SOL
+Y ESCUCHAD LA PALABRA DE DIOS.(Bis)</pre><pre>SOL Mim
+Voz que clama en el desierto:</pre><pre>SOL RE
+preparad los caminos de Dios,</pre><pre>SOL Lam
+desterrad la mentira por siempre,</pre><pre>Sim DO RE SOL
+preparad los caminos de Dios(Bis)</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>PREPARAD EL CAMINO AL SEÑOR</td><td>SOL Lam Sim DO RE7</td><td>SOL → PREPARAD (pos 0)<br>Lam → PREPARAD (pos 0)<br>Sim → CAMINO (pos 12)<br>DO → SEÑOR (pos 22)<br>RE7 → ? (pos 27)</td><td> SOL Lam    Sim       DO   RE7</td></tr><tr><td>Y ESCUCHAD LA PALABRA DE DIOS.(Bis)</td><td>SOL Lam Sim DO RE7 SOL</td><td>SOL → Y (pos 0)<br>Lam → ESCUCHAD (pos 2)<br>Sim → PALABRA (pos 14)<br>DO → DIOS.(Bis) (pos 25)<br>RE7 → DIOS.(Bis) (pos 25)<br>SOL → ? (pos 35)</td><td> SOL Lam      Sim        DO RE7    SOL</td></tr><tr><td>Voz que clama en el desierto:</td><td>SOL Mim</td><td>SOL → Voz (pos 0)<br>Mim → desierto: (pos 20)</td><td> SOL                Mim</td></tr><tr><td>preparad los caminos de Dios,</td><td>SOL RE</td><td>SOL → preparad (pos 0)<br>RE → caminos (pos 13)</td><td> SOL         RE</td></tr><tr><td>desterrad la mentira por siempre,</td><td>SOL Lam</td><td>SOL → desterrad (pos 0)<br>Lam → mentira (pos 13)</td><td> SOL         Lam</td></tr><tr><td>preparad los caminos de Dios(Bis)</td><td>Sim DO RE SOL</td><td>Sim → preparad (pos 0)<br>DO → los (pos 9)<br>RE → caminos (pos 13)<br>SOL → Dios(Bis) (pos 24)</td><td> Sim     DO  RE         SOL</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo">PREPARAD EL CAMINO
+
+ SOL Lam    Sim       DO   RE7
+PREPARAD EL CAMINO AL SEÑOR
+ SOL Lam      Sim        DO RE7    SOL
+Y ESCUCHAD LA PALABRA DE DIOS.(Bis)
+ SOL                Mim
+Voz que clama en el desierto:
+ SOL         RE
+preparad los caminos de Dios,
+ SOL         Lam
+desterrad la mentira por siempre,
+ Sim     DO  RE         SOL
+preparad los caminos de Dios(Bis)</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>acorde &#x27;RE7&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;PREPARAD&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;PREPARAD&#x27;)</li><li>acorde &#x27;SOL&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 5 (&#x27;DIOS.(Bis)&#x27;)</li><li>dos o más acordes sobre la palabra 5 (&#x27;DIOS.(Bis)&#x27;)</li><li>acorde &#x27;Mim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 5</li></ul>
+</body>
+</html>

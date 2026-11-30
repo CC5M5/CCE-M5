@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GLORIA (del gato)</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>GLORIA (del gato) — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/gloria-del-gato.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/gloria-del-gato.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Re Sim Mim La
+GLORIA A DIOS EN EL CIELO Y PAZ EN LA TIERRA (bis)</pre><pre>Re Sim Mim La
+Por tu inmensa gloria te alabamos, bendecimos</pre><pre>Re Sim Mim La
+Te glorificamos, adoramos, damos gracias</pre><pre>Fa# Sim
+Señor Dios, Rey celestial GLORIA</pre><pre>La Re
+Señor, Hijo Jesucristo GLORIA</pre><pre>Do#7M Re La
+Señor Dios, cordero de Dios, HIJO DEL PADRE</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>GLORIA A DIOS EN EL CIELO Y PAZ EN LA TIERRA (bis)</td><td>Re Sim Mim La</td><td>Re → GLORIA (pos 0)<br>Sim → CIELO (pos 20)<br>Mim → CIELO (pos 20)<br>La → LA (pos 35)</td><td> Re                 Sim Mim        La</td></tr><tr><td>Por tu inmensa gloria te alabamos, bendecimos</td><td>Re Sim Mim La</td><td>Re → Por (pos 0)<br>Sim → gloria (pos 15)<br>Mim → alabamos, (pos 25)<br>La → bendecimos (pos 35)</td><td> Re            Sim       Mim       La</td></tr><tr><td>Te glorificamos, adoramos, damos gracias</td><td>Re Sim Mim La</td><td>Re → Te (pos 0)<br>Sim → glorificamos, (pos 3)<br>Mim → adoramos, (pos 17)<br>La → gracias (pos 33)</td><td> Re Sim          Mim             La</td></tr><tr><td>Señor Dios, Rey celestial GLORIA</td><td>Fa# Sim</td><td>Fa# → Señor (pos 0)<br>Sim → celestial (pos 16)</td><td> Fa#            Sim</td></tr><tr><td>Señor, Hijo Jesucristo GLORIA</td><td>La Re</td><td>La → Señor, (pos 0)<br>Re → Jesucristo (pos 12)</td><td> La         Re</td></tr><tr><td>Señor Dios, cordero de Dios, HIJO DEL PADRE</td><td>Do#7M Re La</td><td>Do#7M → Señor (pos 0)<br>Re → Dios, (pos 23)<br>La → DEL (pos 34)</td><td> Do#7M                 Re         La</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Re                 Sim Mim        La
+GLORIA A DIOS EN EL CIELO Y PAZ EN LA TIERRA (bis)
+
+ Re            Sim       Mim       La
+Por tu inmensa gloria te alabamos, bendecimos
+
+ Re Sim          Mim             La
+Te glorificamos, adoramos, damos gracias
+
+ Fa#            Sim
+Señor Dios, Rey celestial GLORIA
+
+ La         Re
+Señor, Hijo Jesucristo GLORIA
+
+ Do#7M                 Re         La
+Señor Dios, cordero de Dios, HIJO DEL PADRE
+
+GLORIA A DIOS EN EL CIELO Y PAZ EN LA TIERRA (bis)
+
+Tú que quitas el pecado ten piedad del mundo
+
+Tú que quitas el pecado escucha nuestra voz
+
+En tu asiento junto al Padre GLORIA
+
+Sólo tú, Santo, Señor GLORIA
+
+Con el Espíritu Santo, GLORIA AL SEÑOR</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>dos o más acordes sobre la palabra 5 (&#x27;CIELO&#x27;)</li><li>dos o más acordes sobre la palabra 5 (&#x27;CIELO&#x27;)</li><li>acorde &#x27;Sim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li><li>acorde &#x27;Re&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>acorde &#x27;Re&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li></ul>
+</body>
+</html>

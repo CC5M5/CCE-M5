@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SANTO (II)</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>SANTO (II) — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/santo-ii.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/santo-ii.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Mim Re Do Si7
+Santo es el Señor, mi Dios, digno de alabanza</pre><pre>Mim Re Do Si7
+A él el poder el honor y la gloria (BIS)</pre><pre>Mim Re
+Hosanna (hosanna), Hosanna (hosanna),</pre><pre>Do Lam Si7
+Hosanna oh señor (BIS)</pre><pre>Mim Re Do Si7
+Bendito el que viene en nombre del Señor</pre><pre>Mim Re Do Si7
+Con todos los santos cantamos para él. (BIS)</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Santo es el Señor, mi Dios, digno de alabanza</td><td>Mim Re Do Si7</td><td>Mim → Santo (pos 0)<br>Re → Señor, (pos 12)<br>Do → de (pos 34)<br>Si7 → ? (pos 45)</td><td> Mim        Re                    Do         Si7</td></tr><tr><td>A él el poder el honor y la gloria (BIS)</td><td>Mim Re Do Si7</td><td>Mim → A (pos 0)<br>Re → poder (pos 8)<br>Do → honor (pos 17)<br>Si7 → (BIS) (pos 35)</td><td> Mim    Re       Do                Si7</td></tr><tr><td>Hosanna (hosanna), Hosanna (hosanna),</td><td>Mim Re</td><td>Mim → Hosanna (pos 0)<br>Re → (hosanna), (pos 27)</td><td> Mim                       Re</td></tr><tr><td>Hosanna oh señor (BIS)</td><td>Do Lam Si7</td><td>Do → Hosanna (pos 0)<br>Lam → oh (pos 8)<br>Si7 → ? (pos 22)</td><td> Do     Lam           Si7</td></tr><tr><td>Bendito el que viene en nombre del Señor</td><td>Mim Re Do Si7</td><td>Mim → Bendito (pos 0)<br>Re → viene (pos 15)<br>Do → nombre (pos 24)<br>Si7 → Señor (pos 35)</td><td> Mim           Re       Do         Si7</td></tr><tr><td>Con todos los santos cantamos para él. (BIS)</td><td>Mim Re Do Si7</td><td>Mim → Con (pos 0)<br>Re → para (pos 30)<br>Do → (BIS) (pos 39)<br>Si7 → ? (pos 44)</td><td> Mim                          Re       Do   Si7</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Mim        Re                    Do         Si7
+Santo es el Señor, mi Dios, digno de alabanza
+
+ Mim    Re       Do                Si7
+A él el poder el honor y la gloria (BIS)
+
+ Mim                       Re
+Hosanna (hosanna), Hosanna (hosanna),
+
+ Do     Lam           Si7
+Hosanna oh señor (BIS)
+
+ Mim           Re       Do         Si7
+Bendito el que viene en nombre del Señor
+
+ Mim                          Re       Do   Si7
+Con todos los santos cantamos para él. (BIS)</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Si7&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Si7&#x27; entre dos palabras; más cercano por centro -&gt; palabra 9</li><li>acorde &#x27;Si7&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Si7&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

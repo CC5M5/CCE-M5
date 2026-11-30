@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SANTO (I)</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>SANTO (I) — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/santo-i.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/santo-i.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Sol Do Re Sol Do Re
+SANTO ES EL SEÑOR, SANTO ES EL SEÑOR. (bis)</pre><pre>Sol Mim Do Re
+Los cielos y la tierra proclaman tu grandeza, hosanna, hosanna. (bis)</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>SANTO ES EL SEÑOR, SANTO ES EL SEÑOR. (bis)</td><td>Sol Do Re Sol Do Re</td><td>Sol → SANTO (pos 0)<br>Do → ES (pos 6)<br>Re → SEÑOR, (pos 12)<br>Sol → SEÑOR, (pos 12)<br>Do → (bis) (pos 38)<br>Re → (bis) (pos 38)</td><td> Sol  Do    Re Sol                    Do Re</td></tr><tr><td>Los cielos y la tierra proclaman tu grandeza, hosanna, hosanna. (bis)</td><td>Sol Mim Do Re</td><td>Sol → cielos (pos 4)<br>Mim → proclaman (pos 23)<br>Do → hosanna, (pos 46)<br>Re → (bis) (pos 64)</td><td>    Sol                Mim                    Do                Re</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Sol  Do    Re Sol                    Do Re
+SANTO ES EL SEÑOR, SANTO ES EL SEÑOR. (bis)
+
+    Sol                Mim                    Do                Re
+Los cielos y la tierra proclaman tu grandeza, hosanna, hosanna. (bis)
+
+SANTO ES EL SEÑOR, SANTO ES EL SEÑOR.
+
+Bendito el que viene por siempre en tu nombre, hosanna, hosanna. (bis)
+
+SANTO ES EL SEÑOR, SANTO ES EL SEÑOR.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li><li>acorde &#x27;Do&#x27; entre dos palabras; más cercano por centro -&gt; palabra 8</li><li>acorde &#x27;Re&#x27; entre dos palabras; más cercano por centro -&gt; palabra 8</li><li>dos o más acordes sobre la palabra 3 (&#x27;SEÑOR,&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;SEÑOR,&#x27;)</li><li>dos o más acordes sobre la palabra 8 (&#x27;(bis)&#x27;)</li><li>dos o más acordes sobre la palabra 8 (&#x27;(bis)&#x27;)</li><li>acorde &#x27;Do&#x27; entre dos palabras; más cercano por centro -&gt; palabra 8</li><li>acorde &#x27;Re&#x27; entre dos palabras; más cercano por centro -&gt; palabra 10</li></ul>
+</body>
+</html>

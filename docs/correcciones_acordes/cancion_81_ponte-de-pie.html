@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PONTE DE PIE</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>PONTE DE PIE — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/ponte-de-pie.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/ponte-de-pie.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Re Solm Re Solm
+Ponte de pie, ensancha tu corazón,</pre><pre>Re La Sim Sol
+escucha la voz de Dios, entrégate con Amor.</pre><pre>Re Solm Re Solm
+Ponte de pie, los niños te piden calor,</pre><pre>Re La Sim Sol
+esperan tu bendición, tus ojos ven su dolor.</pre><pre>Re La Sim Sol Re La Sim Sol
+QUÉ ESPERAS PARA CORRER, HACIA ELLOS A DARLES AMOR,</pre><pre>Re La Sol La Re La
+ENTREGARTE ENTERO A LOS NIÑOS A VIVIR, TRABAJAR Y SERVIRLOS.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Ponte de pie, ensancha tu corazón,</td><td>Re Solm Re Solm</td><td>Re → Ponte (pos 0)<br>Solm → pie, (pos 9)<br>Re → ensancha (pos 14)<br>Solm → corazón, (pos 26)</td><td> Re      Solm Re          Solm</td></tr><tr><td>escucha la voz de Dios, entrégate con Amor.</td><td>Re La Sim Sol</td><td>Re → escucha (pos 0)<br>La → Dios, (pos 18)<br>Sim → entrégate (pos 24)<br>Sol → ? (pos 43)</td><td> Re               La    Sim                Sol</td></tr><tr><td>Ponte de pie, los niños te piden calor,</td><td>Re Solm Re Solm</td><td>Re → Ponte (pos 0)<br>Solm → pie, (pos 9)<br>Re → niños (pos 18)<br>Solm → calor, (pos 33)</td><td> Re      Solm     Re             Solm</td></tr><tr><td>esperan tu bendición, tus ojos ven su dolor.</td><td>Re La Sim Sol</td><td>Re → esperan (pos 0)<br>La → bendición, (pos 11)<br>Sim → ojos (pos 26)<br>Sol → ? (pos 44)</td><td> Re        La             Sim               Sol</td></tr><tr><td>QUÉ ESPERAS PARA CORRER, HACIA ELLOS A DARLES AMOR,</td><td>Re La Sim Sol Re La Sim Sol</td><td>Re → QUÉ (pos 0)<br>La → ESPERAS (pos 4)<br>Sim → HACIA (pos 25)<br>Sol → A (pos 37)<br>Re → DARLES (pos 39)<br>La → AMOR, (pos 46)<br>Sim → ? (pos 51)<br>Sol → ? (pos 51)</td><td> Re La                   Sim         Sol Re   La   Sim Sol</td></tr><tr><td>ENTREGARTE ENTERO A LOS NIÑOS A VIVIR, TRABAJAR Y SERVIRLOS.</td><td>Re La Sol La Re La</td><td>Re → ENTREGARTE (pos 0)<br>La → ENTERO (pos 11)<br>Sol → TRABAJAR (pos 39)<br>La → SERVIRLOS. (pos 50)<br>Re → ? (pos 60)<br>La → ? (pos 60)</td><td> Re        La                          Sol        La        Re La</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Re      Solm Re          Solm
+Ponte de pie, ensancha tu corazón,
+
+ Re               La    Sim                Sol
+escucha la voz de Dios, entrégate con Amor.
+
+ Re      Solm     Re             Solm
+Ponte de pie, los niños te piden calor,
+
+ Re        La             Sim               Sol
+esperan tu bendición, tus ojos ven su dolor.
+
+ Re La                   Sim         Sol Re   La   Sim Sol
+QUÉ ESPERAS PARA CORRER, HACIA ELLOS A DARLES AMOR,
+
+ Re        La                          Sol        La        Re La
+ENTREGARTE ENTERO A LOS NIÑOS A VIVIR, TRABAJAR Y SERVIRLOS.
+
+Ponte de pie, los pobres intentan vivir,
+
+esperan les des un lugar, enseña tus manos y da.
+
+Ponte de pie, no guardes el don del Señor,
+
+tesoros de otros te dio, camina te llama el amor.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 6</li><li>acorde &#x27;Sim&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

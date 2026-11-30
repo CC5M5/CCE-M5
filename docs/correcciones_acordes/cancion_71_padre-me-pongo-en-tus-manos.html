@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PADRE, ME PONGO EN TUS MANOS</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>PADRE, ME PONGO EN TUS MANOS — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/padre-me-pongo-en-tus-manos.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/padre-me-pongo-en-tus-manos.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Lam Do Re Mi Lam
+Padre , Padre , Padre , me pongo en tus manos</pre><pre>Rem Sol Do Mi Lam
+haz de mi lo que quieras, sea lo que sea , te doy las gracias ,</pre><pre>Fa Do Sol Do Fa Do
+lo acepto todo , con tal que tu Voluntad se cumpla en mi</pre><pre>Sol Do Fa Sol Fa Do
+y en todas tus criaturas . No deseo nada más Padre, no deseo nada más.</pre><pre>Rem Sol Do
+Yo te ofrezco mi alma y te la doy con todo el amor del que soy capaz,</pre><pre>Sol Fa Do Fa Sol
+porque deseo darme, ponerme en tus manos , sin medida,</pre><pre>Fa Do Sol7 Do
+con infinita confianza porque Tú eres mi Padre.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Padre , Padre , Padre , me pongo en tus manos</td><td>Lam Do Re Mi Lam</td><td>Lam → Padre (pos 0)<br>Do → Padre (pos 8)<br>Re → Padre (pos 16)<br>Mi → me (pos 24)<br>Lam → ? (pos 45)</td><td> Lam    Do      Re      Mi                   Lam</td></tr><tr><td>haz de mi lo que quieras, sea lo que sea , te doy las gracias ,</td><td>Rem Sol Do Mi Lam</td><td>Rem → quieras, (pos 17)<br>Mi → doy (pos 46)<br>Sol → ? (pos 63)<br>Do → ? (pos 63)<br>Lam → ? (pos 63)</td><td>                 Rem                          Mi               Sol Do Lam</td></tr><tr><td>lo acepto todo , con tal que tu Voluntad se cumpla en mi</td><td>Fa Do Sol Do Fa Do</td><td>Fa → acepto (pos 3)<br>Do → todo (pos 10)<br>Sol → con (pos 17)<br>Do → se (pos 41)<br>Fa → cumpla (pos 44)<br>Do → ? (pos 56)</td><td>   Fa     Do     Sol                     Do Fa          Do</td></tr><tr><td>y en todas tus criaturas . No deseo nada más Padre, no deseo nada más.</td><td>Sol Do Fa Sol Fa Do</td><td>Sol → y (pos 0)<br>Do → criaturas (pos 15)<br>Fa → No (pos 27)<br>Sol → Padre, (pos 45)<br>Fa → deseo (pos 55)<br>Do → ? (pos 70)</td><td> Sol           Do          Fa                Sol       Fa             Do</td></tr><tr><td>Yo te ofrezco mi alma y te la doy con todo el amor del que soy capaz,</td><td>Rem Sol Do</td><td>Rem → y (pos 22)<br>Sol → doy (pos 30)<br>Do → ? (pos 69)</td><td>                      Rem     Sol                                    Do</td></tr><tr><td>porque deseo darme, ponerme en tus manos , sin medida,</td><td>Sol Fa Do Fa Sol</td><td>Sol → darme, (pos 13)<br>Fa → manos (pos 35)<br>Do → sin (pos 43)<br>Fa → medida, (pos 47)<br>Sol → ? (pos 54)</td><td>             Sol                   Fa      Do  Fa     Sol</td></tr><tr><td>con infinita confianza porque Tú eres mi Padre.</td><td>Fa Do Sol7 Do</td><td>Fa → confianza (pos 13)<br>Do → Padre. (pos 41)<br>Sol7 → ? (pos 47)<br>Do → ? (pos 47)</td><td>             Fa                          Do    Sol7 Do</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Lam    Do      Re      Mi                   Lam
+Padre , Padre , Padre , me pongo en tus manos
+
+                 Rem                          Mi               Sol Do Lam
+haz de mi lo que quieras, sea lo que sea , te doy las gracias ,
+
+   Fa     Do     Sol                     Do Fa          Do
+lo acepto todo , con tal que tu Voluntad se cumpla en mi
+
+ Sol           Do          Fa                Sol       Fa             Do
+y en todas tus criaturas . No deseo nada más Padre, no deseo nada más.
+
+                      Rem     Sol                                    Do
+Yo te ofrezco mi alma y te la doy con todo el amor del que soy capaz,
+
+             Sol                   Fa      Do  Fa     Sol
+porque deseo darme, ponerme en tus manos , sin medida,
+
+             Fa                          Do    Sol7 Do
+con infinita confianza porque Tú eres mi Padre.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; entre dos palabras; más cercano por centro -&gt; palabra 9</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

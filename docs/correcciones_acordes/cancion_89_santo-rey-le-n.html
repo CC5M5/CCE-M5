@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SANTO (Rey León)</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>SANTO (Rey León) — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/santo-rey-leon.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/santo-rey-leon.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Re Sol Re La
+Santo, Santo, Santo, Santo Santo es el Señor.</pre><pre>Re Sol Re La
+Llenos están cielos y tierra de tu Gloria</pre><pre>Re Sol
+Hosanna en el cielo Bendito es el que viene,</pre><pre>Re La
+En el nombre del Señor, Hosanna en el Cielo</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Santo, Santo, Santo, Santo Santo es el Señor.</td><td>Re Sol Re La</td><td>Re → Santo, (pos 0)<br>Sol → Santo (pos 21)<br>Re → es (pos 33)<br>La → Señor. (pos 39)</td><td> Re                  Sol         Re    La</td></tr><tr><td>Llenos están cielos y tierra de tu Gloria</td><td>Re Sol Re La</td><td>Re → Llenos (pos 0)<br>Sol → tierra (pos 22)<br>Re → Gloria (pos 35)<br>La → ? (pos 41)</td><td> Re                   Sol          Re    La</td></tr><tr><td>Hosanna en el cielo Bendito es el que viene,</td><td>Re Sol</td><td>Re → Hosanna (pos 0)<br>Sol → es (pos 28)</td><td> Re                         Sol</td></tr><tr><td>En el nombre del Señor, Hosanna en el Cielo</td><td>Re La</td><td>Re → nombre (pos 6)<br>La → Hosanna (pos 24)</td><td>      Re                La</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Re                  Sol         Re    La
+Santo, Santo, Santo, Santo Santo es el Señor.
+ Re                   Sol          Re    La
+Llenos están cielos y tierra de tu Gloria
+
+ Re                         Sol
+Hosanna en el cielo Bendito es el que viene,
+      Re                La
+En el nombre del Señor, Hosanna en el Cielo</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li><li>acorde &#x27;Re&#x27; entre dos palabras; más cercano por centro -&gt; palabra 5</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;Re&#x27; entre dos palabras; más cercano por centro -&gt; palabra 7</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>NECESITO DE TI</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>NECESITO DE TI — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/necesito-de-ti.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/necesito-de-ti.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Do Sol
+Tú, eternamente conmigo y yo</pre><pre>Fa
+Mientras digo que te quiero</pre><pre>Do
+En mi soledad te niego.</pre><pre>Lam
+No puedo volver a caer</pre><pre>Mim Sol Fa Fam Do
+Tal vez mañana caeré. Necesito de Ti.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Tú, eternamente conmigo y yo</td><td>Do Sol</td><td>Do → Tú, (pos 0)<br>Sol → ? (pos 28)</td><td> Do                         Sol</td></tr><tr><td>Mientras digo que te quiero</td><td>Fa</td><td>Fa → te (pos 18)</td><td>                  Fa</td></tr><tr><td>En mi soledad te niego.</td><td>Do</td><td>Do → soledad (pos 6)</td><td>      Do</td></tr><tr><td>No puedo volver a caer</td><td>Lam</td><td>Lam → No (pos 0)</td><td> Lam</td></tr><tr><td>Tal vez mañana caeré. Necesito de Ti.</td><td>Mim Sol Fa Fam Do</td><td>Mim → Tal (pos 0)<br>Sol → Necesito (pos 22)<br>Fa → ? (pos 37)<br>Fam → ? (pos 37)<br>Do → ? (pos 37)</td><td> Mim                  Sol            Fa Fam Do</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Do                         Sol
+Tú, eternamente conmigo y yo
+
+                  Fa
+Mientras digo que te quiero
+
+      Do
+En mi soledad te niego.
+
+Hoy, comienza un nuevo principio
+
+Y en el sol que me alimenta
+
+Siento tu aliento.
+
+ Lam
+No puedo volver a caer
+
+ Mim                  Sol            Fa Fam Do
+Tal vez mañana caeré. Necesito de Ti.</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fa&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fam&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>

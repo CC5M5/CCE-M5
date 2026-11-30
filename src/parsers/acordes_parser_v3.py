@@ -351,7 +351,10 @@ class AcordesParser:
                 continue
 
             if self.es_linea_de_acordes(linea):
-                acordes = self.extraer_acordes_de_linea(linea)
+                # Las posiciones se calculan sobre la línea cruda (con los
+                # espacios de posicionamiento), no sobre la línea comprimida,
+                # para que coincidan con el renderizado monoespaciado.
+                acordes = self.extraer_acordes_de_linea(linea_raw)
 
                 # Líneas de acordes vacías o con solo paréntesis no aportan
                 # nada visual; las omitimos para no generar líneas en blanco.

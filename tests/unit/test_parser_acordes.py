@@ -39,6 +39,25 @@ def test_acordes_sobre_letra():
     assert linea.acordes[1].posicion > linea.acordes[0].posicion
 
 
+def test_posiciones_sobre_linea_cruda():
+    """Las posiciones de los acordes se calculan sobre la línea cruda (con espacios).
+
+    En la línea "Do        Sol" hay 8 espacios entre ambos acordes. La posición
+    de "Sol" debe ser 10 (0 + 2 caracteres de "Do" + 8 espacios), no 3 como
+    ocurriría si se calculara sobre la línea comprimida "Do Sol".
+    """
+    texto = "Do        Sol\nBendito sea el Señor"
+    parser = _crear_parser()
+    estructura = parser.parsear_cancion_completa(texto)
+
+    assert len(estructura) == 1
+    linea = estructura[0]
+    assert linea.tipo == "acordes_letra"
+    assert [a.acorde for a in linea.acordes] == ["Do", "Sol"]
+    assert linea.acordes[0].posicion == 0
+    assert linea.acordes[1].posicion == 10
+
+
 def test_secciones_intro_estrofa_puente():
     """Detecta secciones entre corchetes y etiquetas de sección con ':'."""
     # Se añade una línea vacía entre [Intro] y sus acordes para que el parser

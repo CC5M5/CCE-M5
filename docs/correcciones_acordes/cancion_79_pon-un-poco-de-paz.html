@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PON UN POCO DE PAZ</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  h1 { color: #2c3e50; }
+  h2 { color: #2980b9; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  pre { font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border-radius: 4px; display: inline-block; }
+  .nuevo { background: #f0fff4; }
+  ul { color: #b00; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>PON UN POCO DE PAZ — Informe de corrección de acordes</h1>
+<p>Estado: OK</p>
+<p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/pon-un-poco-de-paz.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/pon-un-poco-de-paz.html</a></p>
+<h2>(a) Página original</h2>
+
+<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
+<pre>Sol
+Pon un poco de paz</pre><pre>Re Re7
+en tu corazón</pre><pre>Sol Sol7
+en tu corazón</pre><pre>Do Sol
+y cuando termines, pégalo al mío</pre><pre>Re Do Sol
+y verás que la vida se llena de amor.</pre>
+<h2>(b) Mapeo acorde→sílaba detectado</h2>
+<table>
+  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Pon un poco de paz</td><td>Sol</td><td>Sol → Pon (pos 0)</td><td> Sol</td></tr><tr><td>en tu corazón</td><td>Re Re7</td><td>Re → corazón (pos 6)<br>Re7 → ? (pos 13)</td><td>      Re     Re7</td></tr><tr><td>en tu corazón</td><td>Sol Sol7</td><td>Sol → corazón (pos 6)<br>Sol7 → ? (pos 13)</td><td>      Sol    Sol7</td></tr><tr><td>y cuando termines, pégalo al mío</td><td>Do Sol</td><td>Do → termines, (pos 9)<br>Sol → mío (pos 29)</td><td>         Do                  Sol</td></tr><tr><td>y verás que la vida se llena de amor.</td><td>Re Do Sol</td><td>Re → verás (pos 2)<br>Do → llena (pos 23)<br>Sol → amor. (pos 32)</td><td>  Re                   Do       Sol</td></tr>
+</table>
+<h2>(c) Renderización nueva (monoespaciada)</h2>
+<pre class="nuevo"> Sol
+Pon un poco de paz
+
+Pon un poco de paz
+
+      Re     Re7
+en tu corazón
+
+      Sol    Sol7
+en tu corazón
+
+         Do                  Sol
+y cuando termines, pégalo al mío
+
+  Re                   Do       Sol
+y verás que la vida se llena de amor.
+
+Pon un poco de fe… en tu…
+
+y cuando termines
+
+abre más caminos
+
+que el mundo está lleno de baches
+
+por tapar.
+
+Pon un poco de luz… (pégalo)
+
+Pon la cruz de Jesús… (abre)</pre>
+<h2>Errores (bloquean)</h2>
+<ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Re7&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li></ul>
+</body>
+</html>
