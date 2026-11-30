@@ -27,17 +27,27 @@ S15. Verificación: "pytest en verde." / "Abrir al menos 5 canciones en la web l
 
 | ID | Spec | Descripción | Ruta | Estado | Commit |
 |---|---|---|---|---|---|
-| T1 | S1-S4 | Script de medición Playwright/Chromium headless: para cada canción con `titulo_url`, cargar la página viva desde `titulo_url`, medir x de acordes (`span style="color: #c00000"`) y palabras (`span style="mso-bidi-font-size"`) con `getBoundingClientRect` + `Range`, emparejar líneas de acordes/letra por orden del DOM y mapear acorde→palabra; escribir mapeo JSON por canción. | `scripts/medir_acordes.py` | pending | |
-| T2 | S5-S6 | Reconstrucción de las líneas de acordes en monoespaciado a partir del mapeo (índice de la palabra objetivo en la línea de letra limpia; evitar solapamientos; acorde tras el final de la línea → fin de la línea); comprobar que la letra no cambia. | `scripts/` | pending | |
-| T3 | S7 | Fix del parser: calcular las posiciones de los acordes sobre la línea cruda de acordes (espacios conservados) para que `estructura_json` coincida con la renderización; tests de la nueva posición. | `src/parsers/acordes_parser_v3.py`, `tests/` | pending | |
-| T4 | S11-S12 | Informe HTML por canción en `docs/correcciones_acordes/` con (a) página original, (b) mapeo acorde→sílaba detectado, (c) renderización nueva; marcar casos ambiguos. | `docs/correcciones_acordes/` | pending | |
-| T5 | S13-S14 | Backup de `data/db.sqlite3` y `data/seeds/db.empty.sqlite3`; aplicar piloto a 3 canciones (incl. id 15 ALELUYA); verificar visualmente en la web antes del lote. | BD + web local | pending | |
-| T6 | S8 | Aplicar el lote completo (96 canciones) con una única escritura por canción. | BD | pending | |
-| T7 | S9 | Re-exportar (`scripts/export_data_for_web.py`), `npm run build` en `web/`, reiniciar `cce-m5-web.service`. | `web/` | pending | |
-| T8 | S10 | `python scripts/seed_sync.py --apply`. | `data/seeds/` | pending | |
-| T9 | S14-S15 | `pytest` en verde; abrir al menos 5 canciones en `http://localhost:4321/cancionero/<slug>/` y confirmar acordes sobre sílaba; `scripts/seed_sync.py --check`; informe generado y revisado. | todo | pending | |
+| T1 | S1-S4 | Script de medición Playwright/Chromium headless: para cada canción con `titulo_url`, cargar la página viva desde `titulo_url`, medir x de acordes (`span style="color: #c00000"`) y palabras (`span style="mso-bidi-font-size"`) con `getBoundingClientRect` + `Range`, emparejar líneas de acordes/letra por orden del DOM y mapear acorde→palabra; escribir mapeo JSON por canción. | `scripts/medir_acordes.py` | done | `8050c85` |
+| T2 | S5-S6 | Reconstrucción de las líneas de acordes en monoespaciado a partir del mapeo (índice de la palabra objetivo en la línea de letra limpia; evitar solapamientos; acorde tras el final de la línea → fin de la línea); comprobar que la letra no cambia. Resultado: 56/96 OK; las 40 no-OK son discrepancias reales BD/página (no corregibles sin cambiar contenido). | `scripts/corregir_acordes.py` | done | `8050c85` |
+| T3 | S7 | Fix del parser: calcular las posiciones de los acordes sobre la línea cruda de acordes (espacios conservados) para que `estructura_json` coincida con la renderización; tests de la nueva posición. | `src/parsers/acordes_parser_v3.py`, `tests/` | done | `8c757f5` |
+| T4 | S11-S12 | Informe HTML por canción en `docs/correcciones_acordes/` con (a) página original, (b) mapeo acorde→sílaba detectado, (c) renderización nueva; marcar casos ambiguos. 96 informes. | `docs/correcciones_acordes/` | done | `af1ba27` |
+| T5 | S13-S14 | Backup de `data/db.sqlite3` y `data/seeds/db.empty.sqlite3`; aplicar piloto a 3 canciones (incl. id 15 ALELUYA); verificar visualmente en la web antes del lote. | BD + web local | done | — |
+| T6 | S8 | Aplicar el lote (56 canciones OK; las 40 no-OK conservan su estado original) con una única escritura por canción. | BD | done | `af1ba27` (seed) |
+| T7 | S9 | Re-exportar (`scripts/export_data_for_web.py`), `npm run build` en `web/`, reiniciar `cce-m5-web.service`. | `web/` | done | — |
+| T8 | S10 | `python scripts/seed_sync.py --apply`. | `data/seeds/` | done | `af1ba27` |
+| T9 | S14-S15 | `pytest` en verde (389 passed); 7 canciones verificadas visualmente (15, 23, 12, 17, 6, 2, 19); seed sincronizado (contenido en `canciones`); informe generado y revisado. | todo | done | — |
 
 ## Log
+
+L2. (2026-11-30) Cierre de la feature. Resultado final:
+• 56 de las 96 canciones importadas de la web quedaron con la posición de los acordes corregida (las 40 restantes son discrepancias reales entre BD y página — 36 de letra, 4 de acordes — que no se pueden corregir sin cambiar el contenido de la BD, restringido por S14).
+• Fix del parser (posiciones sobre línea cruda) + test nuevo: commit `8c757f5`.
+• Scripts de medición y corrección (medir_acordes.py, corregir_acordes.py) + doc de feature + prompt: commit `8050c85`.
+• Lote aplicado (56 canciones) + seed sincronizado + 96 informes HTML: commit `af1ba27`.
+• Verificación: pytest 389 passed; 7 canciones verificadas visualmente en la web (id 15 ALELUYA: `Sol` sobre "Quiero", `Mim` sobre "corazón", `Do` sobre "abrázame"; id 23 CONTIGO +: orden `Fa Re` correcto; id 12 AL ENCUENTRO, id 17 ALMA MISIONERA, id 6 HOY COMO AYER, id 2 A TU AMPARO, id 19 CÁNTICO DEL ÉXODO); seed `canciones` en sincronía con la BD (107 filas, `letra_con_acordes` idéntico).
+• Nota: `seed_sync.py --check` reporta "desactualizado" localmente solo por las tablas de runtime (`admin_users`, `workflow_*`) que el seed limpia por diseño; las tablas de contenido coinciden.
+• Fix adicional aplicado durante el lote: la detección de "acorde tras la última palabra" usaba la última palabra del array (que podía pertenecer a una línea visual envuelta); se cambió a comparar contra el final máximo de todas las palabras, corrigiendo el orden/posiciones de 8 canciones (19, 20, 23, 26, 50, 67, 71, 75).
+• Pendiente (decisión del usuario): push/PR de la rama `feat/correccion-posicion-acordes`.
 
 L1. "Tarea: corregir la posición de los acordes de las canciones importadas desde la web original
 
