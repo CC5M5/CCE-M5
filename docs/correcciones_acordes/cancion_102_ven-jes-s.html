@@ -16,127 +16,36 @@
 </style>
 </head>
 <body>
-<h1>VEN JESÚS — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>VEN JESÚS — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/ven-jesus.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/ven-jesus.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>La
-
-Mi
-
-Fam#
-
-Re
-
-La
-
-Mi
-
-Re
-
-VEN, JESÚS, VEN A MI VIDA. DANOS TU FUERZA PARA ANDAR.
-
-(BIS)
-
-La
-
-Mi
-
-Fam# Re
-
-La
-
-Mi
-
-Caminar, a lo largo de esta
-vida, pero agarrados de tu mano.
-
-Fam#
-
-Si7
-
-Re
-
-Mi
-
-Y saber que no hay nada en
-este mundo que pueda separarnos.
-
-Recordar siendo niño ese
-momento cuando supe abrir mis labios.
-
-Descubrir mis secretos en
-tus manos y decirte que te quiero.
-
-Compartir una fiesta con
-amigos, recordando tus palabras.
-
-Y comer, y beber de tu
-alimento que da vida en abundancia.</pre>
+<img src='cancion_102.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>VEN, JESÚS, VEN A MI VIDA. DANOS TU FUERZA PARA ANDAR. (BIS)</td><td>La → VEN, (pos 0)<br>Mi → JESÚS, (pos 5)<br>Fam# → VEN (pos 12)<br>Re → VIDA. (pos 21)<br>La → VIDA. (pos 21)<br>Mi → FUERZA (pos 36)<br>Re → ANDAR. (pos 48)</td><td> La  Mi     Fam#     Re La          Mi          Re</td></tr><tr><td>Caminar, a lo largo de esta vida, pero agarrados de tu mano.</td><td>La → Caminar, (pos 0)<br>Mi → largo (pos 14)<br>Fam# → mano. (pos 55)<br>Re → ? (pos 60)<br>La → ? (pos 60)<br>Mi → ? (pos 60)</td><td> La           Mi                                       Fam# Re La Mi</td></tr><tr><td>Y saber que no hay nada en este mundo que pueda separarnos.</td><td>Fam# → saber (pos 2)<br>Si7 → nada (pos 19)<br>Re → ? (pos 59)<br>Mi → ? (pos 59)</td><td>  Fam#             Si7                                     Re Mi</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">La
+<pre class="nuevo"> La  Mi     Fam#     Re La          Mi          Re
+VEN, JESÚS, VEN A MI VIDA. DANOS TU FUERZA PARA ANDAR. (BIS)
 
-Mi
+ La           Mi                                       Fam# Re La Mi
+Caminar, a lo largo de esta vida, pero agarrados de tu mano.
 
-Fam#
+  Fam#             Si7                                     Re Mi
+Y saber que no hay nada en este mundo que pueda separarnos.
 
-Re
+Recordar siendo niño ese momento cuando supe abrir mis labios.
 
-La
+Descubrir mis secretos en tus manos y decirte que te quiero.
 
-Mi
+Compartir una fiesta con amigos, recordando tus palabras.
 
-Re
-
-VEN, JESÚS, VEN A MI VIDA. DANOS TU FUERZA PARA ANDAR.
-
-(BIS)
-
-La
-
-Mi
-
-Fam# Re
-
-La
-
-Mi
-
-Caminar, a lo largo de esta
-vida, pero agarrados de tu mano.
-
-Fam#
-
-Si7
-
-Re
-
-Mi
-
-Y saber que no hay nada en
-este mundo que pueda separarnos.
-
-Recordar siendo niño ese
-momento cuando supe abrir mis labios.
-
-Descubrir mis secretos en
-tus manos y decirte que te quiero.
-
-Compartir una fiesta con
-amigos, recordando tus palabras.
-
-Y comer, y beber de tu
-alimento que da vida en abundancia.</pre>
+Y comer, y beber de tu alimento que da vida en abundancia.</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Re&#x27; entre dos palabras; más cercano por centro -&gt; palabra 5</li><li>dos o más acordes sobre la palabra 5 (&#x27;VIDA.&#x27;)</li><li>dos o más acordes sobre la palabra 5 (&#x27;VIDA.&#x27;)</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Mi&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Mi&#x27; tras la última palabra; posición al final de la línea</li></ul>
 </body>
 </html>

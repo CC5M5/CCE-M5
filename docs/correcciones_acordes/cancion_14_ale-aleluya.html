@@ -16,93 +16,43 @@
 </style>
 </head>
 <body>
-<h1>ALE, ALELUYA — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>ALE, ALELUYA — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/ale-aleluya.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/ale-aleluya.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>Do       Sol
-
-Ale, aleluya,
-
-Lam       Mim
-
-aleluya, aleluya,
-
- Fa          Do
-Rem
-
-aleluya, aleluya,
-
-Lam Fa    Sol
-Do
-
-aleluya, aleluya.
-
-Do
-Sol
-
-Pasarán los cielos,
-
-Lam         Mim
-
-pasará la tierra,
-
-Fa
-       Do      Rem
-
-mas tus palabras no pasarán.
-
-Lam Fa    Sol
-Do
-
-Aleluya, aleluya.</pre>
+<img src='cancion_14.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Ale, aleluya,</td><td>Do → Ale, (pos 0)<br>Sol → aleluya, (pos 5)</td><td> Do  Sol</td></tr><tr><td>aleluya, aleluya,</td><td>Lam → aleluya, (pos 0)<br>Mim → aleluya, (pos 9)</td><td> Lam     Mim</td></tr><tr><td>aleluya, aleluya,</td><td>Fa → aleluya, (pos 0)<br>Do → aleluya, (pos 9)<br>Rem → aleluya, (pos 9)</td><td> Fa      Do Rem</td></tr><tr><td>aleluya, aleluya.</td><td>Lam → aleluya, (pos 0)<br>Fa → aleluya, (pos 0)<br>Sol → aleluya. (pos 9)<br>Do → aleluya. (pos 9)</td><td> Lam Fa  Sol Do</td></tr><tr><td>Pasarán los cielos,</td><td>Do → Pasarán (pos 0)<br>Sol → cielos, (pos 12)</td><td> Do         Sol</td></tr><tr><td>pasará la tierra,</td><td>Lam → pasará (pos 0)<br>Mim → tierra, (pos 10)</td><td> Lam      Mim</td></tr><tr><td>mas tus palabras no pasarán.</td><td>Fa → mas (pos 0)<br>Do → no (pos 17)<br>Rem → pasarán. (pos 20)</td><td> Fa              Do Rem</td></tr><tr><td>Aleluya, aleluya.</td><td>Lam → Aleluya, (pos 0)<br>Fa → Aleluya, (pos 0)<br>Sol → aleluya. (pos 9)<br>Do → aleluya. (pos 9)</td><td> Lam Fa  Sol Do</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">Do       Sol
-
+<pre class="nuevo"> Do  Sol
 Ale, aleluya,
 
-Lam       Mim
-
+ Lam     Mim
 aleluya, aleluya,
 
- Fa          Do
-Rem
-
+ Fa      Do Rem
 aleluya, aleluya,
 
-Lam Fa    Sol
-Do
-
+ Lam Fa  Sol Do
 aleluya, aleluya.
 
-Do
-Sol
-
+ Do         Sol
 Pasarán los cielos,
 
-Lam         Mim
-
+ Lam      Mim
 pasará la tierra,
 
-Fa
-       Do      Rem
-
+ Fa              Do Rem
 mas tus palabras no pasarán.
 
-Lam Fa    Sol
-Do
-
+ Lam Fa  Sol Do
 Aleluya, aleluya.</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>dos o más acordes sobre la palabra 1 (&#x27;aleluya,&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;aleluya,&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;aleluya,&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;aleluya,&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;aleluya.&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;aleluya.&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Aleluya,&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Aleluya,&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;aleluya.&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;aleluya.&#x27;)</li></ul>
 </body>
 </html>

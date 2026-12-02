@@ -16,133 +16,35 @@
 </style>
 </head>
 <body>
-<h1>JUBILATE DEO — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>JUBILATE DEO — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/jubilate-deo.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/jubilate-deo.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>intro:
-Do-Fa-Do
-
-Do-Fa-Do
-
-Do
-
-Fa
-
-Do
-
-Do
-
-Fa
-
-Do
-
-Jubilate Deo, omnis
-terra
-
-Do
-
-Fa
-
-Sol
-
-Do
-
-servite Domino in
-laetitia
-
-Do
-
-Fa
-
-Sol
-
-Do
-
-alleluia, alleluia in
-laetitia
-
-Do
-
-Fa
-
-Sol
-
-Do
-
-alleluia, alleluia in
-laetitia
-
-En canon:
-
-Do Fa Do Fa...</pre>
+<img src='cancion_48.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td></td><td></td><td>Do-Fa-Do Do-Fa-Do</td></tr><tr><td>Jubilate Deo, omnis terra</td><td>Do → Jubilate (pos 0)<br>Fa → Jubilate (pos 0)<br>Do → Deo, (pos 9)<br>Do → omnis (pos 14)<br>Fa → ? (pos 25)<br>Do → ? (pos 25)</td><td> Do Fa   Do   Do         Fa Do</td></tr><tr><td>servite Domino in laetitia</td><td>Do → servite (pos 0)<br>Fa → Domino (pos 8)<br>Sol → in (pos 15)<br>Do → ? (pos 26)</td><td> Do     Fa     Sol        Do</td></tr><tr><td>alleluia, alleluia in laetitia</td><td>Do → alleluia, (pos 0)<br>Fa → in (pos 19)<br>Sol → ? (pos 30)<br>Do → ? (pos 30)</td><td> Do                Fa         Sol Do</td></tr><tr><td>alleluia, alleluia in laetitia</td><td>Do → alleluia, (pos 0)<br>Fa → in (pos 19)<br>Sol → ? (pos 30)<br>Do → ? (pos 30)</td><td> Do                Fa         Sol Do</td></tr><tr><td></td><td></td><td>Do Fa Do Fa...</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
 <pre class="nuevo">intro:
-Do-Fa-Do
+Do-Fa-Do Do-Fa-Do
+ Do Fa   Do   Do         Fa Do
+Jubilate Deo, omnis terra
 
-Do-Fa-Do
+ Do     Fa     Sol        Do
+servite Domino in laetitia
 
-Do
+ Do                Fa         Sol Do
+alleluia, alleluia in laetitia
 
-Fa
-
-Do
-
-Do
-
-Fa
-
-Do
-
-Jubilate Deo, omnis
-terra
-
-Do
-
-Fa
-
-Sol
-
-Do
-
-servite Domino in
-laetitia
-
-Do
-
-Fa
-
-Sol
-
-Do
-
-alleluia, alleluia in
-laetitia
-
-Do
-
-Fa
-
-Sol
-
-Do
-
-alleluia, alleluia in
-laetitia
-
+ Do                Fa         Sol Do
+alleluia, alleluia in laetitia
 En canon:
-
 Do Fa Do Fa...</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Fa&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;Jubilate&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Jubilate&#x27;)</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li></ul>
 </body>
 </html>

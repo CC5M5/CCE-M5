@@ -16,143 +16,48 @@
 </style>
 </head>
 <body>
-<h1>PADRE NUESTRO SIMON Y GARFUNKEL — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>PADRE NUESTRO SIMON Y GARFUNKEL — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/padre-nuestro-simon-y-garfunkel.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/padre-nuestro-simon-y-garfunkel.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>Lam
-
-Sol
-
-Padre
-Nuestro, Tú que estás,
-
-Lam
-
-en los
-que aman la verdad,
-
-Do
-
-Fa
-
-Do
-
-haz
-que el Reino que por Ti se dio,
-
-Fa
-
-Do
-
-llegue
-pronto a nuestro corazón.
-
-Fa
-
-Do
-
-Y el
-Amor, que Tu Hijo nos dejó,
-
-Lam
-
-Sol
-
-Lam
-
-ese
-Amor, habite en nosotros.
-
-Y en
-el pan de la unidad,
-
-Cristo
-danos Tú la paz.
-
-Y olvídate
-de nuestro mal,
-
-si
-olvidamos el de los demás.
-
-No
-permitas que caigamos en tentación.
-
-Oh,
-Señor, y ten piedad del Mundo.</pre>
+<img src='cancion_73.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Padre Nuestro, Tú que estás,</td><td>Lam → Padre (pos 0)<br>Sol → ? (pos 28)</td><td> Lam                        Sol</td></tr><tr><td>en los que aman la verdad,</td><td>Lam → ? (pos 26)</td><td>                          Lam</td></tr><tr><td>haz que el Reino que por Ti se dio,</td><td>Do → Reino (pos 11)<br>Fa → se (pos 28)<br>Do → dio, (pos 31)</td><td>           Do               Fa Do</td></tr><tr><td>llegue pronto a nuestro corazón.</td><td>Fa → corazón. (pos 24)<br>Do → ? (pos 32)</td><td>                        Fa      Do</td></tr><tr><td>Y el Amor, que Tu Hijo nos dejó,</td><td>Fa → que (pos 11)<br>Do → ? (pos 32)</td><td>           Fa                   Do</td></tr><tr><td>ese Amor, habite en nosotros.</td><td>Lam → habite (pos 10)<br>Sol → nosotros. (pos 20)<br>Lam → nosotros. (pos 20)</td><td>          Lam       Sol Lam</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">Lam
+<pre class="nuevo"> Lam                        Sol
+Padre Nuestro, Tú que estás,
 
-Sol
+                          Lam
+en los que aman la verdad,
 
-Padre
-Nuestro, Tú que estás,
+           Do               Fa Do
+haz que el Reino que por Ti se dio,
 
-Lam
+                        Fa      Do
+llegue pronto a nuestro corazón.
 
-en los
-que aman la verdad,
+           Fa                   Do
+Y el Amor, que Tu Hijo nos dejó,
 
-Do
+          Lam       Sol Lam
+ese Amor, habite en nosotros.
 
-Fa
+Y en el pan de la unidad,
 
-Do
+Cristo danos Tú la paz.
 
-haz
-que el Reino que por Ti se dio,
+Y olvídate de nuestro mal,
+si olvidamos el de los demás.
 
-Fa
+No permitas que caigamos en tentación.
 
-Do
-
-llegue
-pronto a nuestro corazón.
-
-Fa
-
-Do
-
-Y el
-Amor, que Tu Hijo nos dejó,
-
-Lam
-
-Sol
-
-Lam
-
-ese
-Amor, habite en nosotros.
-
-Y en
-el pan de la unidad,
-
-Cristo
-danos Tú la paz.
-
-Y olvídate
-de nuestro mal,
-
-si
-olvidamos el de los demás.
-
-No
-permitas que caigamos en tentación.
-
-Oh,
-Señor, y ten piedad del Mundo.</pre>
+Oh, Señor, y ten piedad del Mundo.</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fa&#x27; entre dos palabras; más cercano por centro -&gt; palabra 7</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fa&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Lam&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>dos o más acordes sobre la palabra 4 (&#x27;nosotros.&#x27;)</li><li>dos o más acordes sobre la palabra 4 (&#x27;nosotros.&#x27;)</li></ul>
 </body>
 </html>
