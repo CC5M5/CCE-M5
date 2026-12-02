@@ -163,6 +163,7 @@ class AcordesParser:
         r"m9",
         r"m11",
         r"m13",
+        r"m6",
         r"add9",
         r"add11",
         r"add13",
@@ -174,6 +175,7 @@ class AcordesParser:
         r"9",
         r"11",
         r"13",
+        r"6",
         r"m",
         r"M",
     )
@@ -196,11 +198,16 @@ class AcordesParser:
         alteracion = r"(?:##|#|bb|b)?"
         slash_nota = rf"(?:{notas_patron}){alteracion}"
 
+        # Nombres de acorde autónomos (dim, aug), opcionalmente con 7/9/11/13.
+        dim_aug = r"(?:dim|aug)(?:7|9|11|13)?"
+
         # Fronteras:
         # - (?<![A-Za-z]) : no precedido por una letra (evita 'PalAB' matchee 'AB').
         # - (?![A-Za-z])  : no seguido por una letra (permite #, /, números, etc.).
         # Esto es más robusto que \b porque # y / no son caracteres de palabra.
-        patron = rf"(?<![A-Za-z])((?:{notas_patron}){alteracion}(?:{extensiones_patron})?(?:/{slash_nota})?)(?![A-Za-z])"
+        # La alteración final cubre nombres como "Fam#" o "Dom#" (alteración
+        # tras la extensión).
+        patron = rf"(?<![A-Za-z])((?:{dim_aug})|(?:{notas_patron}){alteracion}(?:{extensiones_patron})?(?:{alteracion})?(?:/{slash_nota})?)(?![A-Za-z])"
         cls._PATRON_ACORDES = re.compile(patron, re.IGNORECASE)
         return cls._PATRON_ACORDES
 
@@ -226,14 +233,20 @@ class AcordesParser:
             return False
 
         # Descartar líneas con signos de puntuación típicos de letra.
-        # Se permite ':' cuando va seguido de una etiqueta de sección (Intro:, Estribillo:...)
+        # Se permite ':' cuando va seguido de una etiqueta de sección (Intro:, Estribillo:...) 
         # seguida de acordes. El ':' solo en etiquetas de sección no invalida la línea.
-        if re.search(r"[.!?;]", linea):
+        # Los puntos finales de la línea (p. ej. "Do Fa Do Fa...", "Lam…" o "Re La….")
+        # no invalidan; un punto simple ("Do Re Mi.") sí la descarta.
+        if re.search(r"[.!?;]", re.sub(r"(?:[.]{2,}|…(?:\.|…)?)\s*$", "", linea)):
             return False
 
         # Si hay ':' verificar que sea de etiqueta de sección seguida de acordes.
-        if ":" in linea:
-            parte_etiqueta, _, resto = linea.partition(":")
+        # Los ':' dentro de grupos entre paréntesis (p. ej. "(2ª: Sol La Re)")
+        # no son etiquetas de sección: se excluyen de esta comprobación y se
+        # validan en el recorrido de tokens.
+        texto_sin_parens = re.sub(r"\([^)]*\)", " ", linea)
+        if ":" in texto_sin_parens:
+            parte_etiqueta, _, resto = texto_sin_parens.partition(":")
             if not re.fullmatch(
                 r"(?i)\s*(intro|estribillo|estrofa|puente|pre-coro|precoro|final|outro|solo|interludio)\s*\d*\s*",
                 parte_etiqueta,
@@ -241,7 +254,8 @@ class AcordesParser:
                 return False
             if not resto.strip():
                 return False
-            # Reevaluar solo la parte de acordes.
+            # Reevaluar solo la parte de acordes (los grupos entre paréntesis se
+            # validan en el recorrido de tokens).
             return self.es_linea_de_acordes(resto.strip())
 
         # Líneas como [Intro] Do Fa Sol: la etiqueta entre corchetes es una sección
@@ -278,17 +292,72 @@ class AcordesParser:
             token_limpio = token.strip("()[]")
             if not token_limpio:
                 continue
-            # Indicadores de repetición entre paréntesis (BIS, x2, x3, ...)
-            # o acompañando a acordes (Do si BIS, Sol7 si BIS, ...).
-            # Si el token contiene acordes+"si BIS", permitir todo el token si al
-            # menos una parte es acorde válido (evita que "si" sea falso acorde).
+            # Grupo entre paréntesis: marcador de repetición ("(BIS)", "(x3)",
+            # "(2)") o acordes alternativos ("(E7 Am)", "(2ª: Sol La Re)",
+            # "(Sol Re x4)"). Se valida por separado porque el contenido puede
+            # mezclar acordes y marcadores.
+            if token.startswith("(") and token.endswith(")"):
+                if not self._es_grupo_parentes_valido(token_limpio):
+                    return False
+                if self._grupo_parentes_con_acordes(token_limpio):
+                    hay_acorde = True
+                continue
+            # Indicadores de repetición en tokens sueltos (BIS, x2, x3, ...)
             if re.search(r"(?i)\b(bis|x\d+|\*|\d+\s*veces?|repetir)\b", token_limpio):
                 continue
-            if not self._patron.fullmatch(token_limpio):
+            # Quitar puntuación final (p. ej. "Lam…", "Fa...") y tratar los
+            # tokens unidos por guion como varios acordes (p. ej. "Do-Fa-Do",
+            # "Re-Re7").
+            token_limpio = token_limpio.rstrip("….-")
+            if not token_limpio:
+                continue
+            if "-" in token_limpio:
+                partes = [p for p in token_limpio.split("-") if p]
+                if not partes or not all(self._patron.fullmatch(p) for p in partes):
+                    return False
+            elif not self._patron.fullmatch(token_limpio):
                 return False
             hay_acorde = True
 
         return hay_acorde
+
+    def _palabra_grupo_parentes(self, palabra: str):
+        """Clasifica una palabra dentro de un grupo entre paréntesis.
+
+        Devuelve 'marcador' (BIS, x3, 2, 2ª, vez, repetir), 'acorde' o None si
+        no es ni lo uno ni lo otro.
+        """
+        p = palabra.strip(":-").rstrip("….-")
+        if not p:
+            return None
+        if re.search(r"(?i)\b(bis|x\d+|\*|\d+\s*veces?|vez|repetir)\b", p):
+            return "marcador"
+        if re.fullmatch(r"\d+\s*[ª#]?", p, re.IGNORECASE):
+            return "marcador"
+        if "-" in p:
+            partes = [x for x in p.split("-") if x]
+            if partes and all(self._patron.fullmatch(x) for x in partes):
+                return "acorde"
+            return None
+        if self._patron.fullmatch(p):
+            return "acorde"
+        return None
+
+    def _es_grupo_parentes_valido(self, contenido: str) -> bool:
+        """¿Es un grupo entre paréntesis válido en una línea de acordes?
+
+        Debe contener únicamente marcadores de repetición y/o acordes válidos:
+        "(BIS)", "(x3)", "(2)", "(E7 Am)", "(2ª: Sol La Re)", "(Sol Re x4)".
+        """
+        palabras = re.findall(r"[^\s]+", contenido.strip().rstrip("….-"))
+        if not palabras:
+            return False
+        return all(self._palabra_grupo_parentes(p) is not None for p in palabras)
+
+    def _grupo_parentes_con_acordes(self, contenido: str) -> bool:
+        """¿El grupo entre paréntesis contiene al menos un acorde válido?"""
+        palabras = re.findall(r"[^\s]+", contenido.strip().rstrip("….-"))
+        return any(self._palabra_grupo_parentes(p) == "acorde" for p in palabras)
 
     def extraer_acordes_de_linea(self, linea: str) -> list[AcordePosicionado]:
         """Extrae acordes de una línea junto con su posición de inicio."""
