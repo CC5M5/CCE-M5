@@ -16,45 +16,32 @@
 </style>
 </head>
 <body>
-<h1>QUE TE PUEDO DAR — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>QUE TE PUEDO DAR — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/que-te-puedo-dar.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/que-te-puedo-dar.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>Re            La            Sim            Sol
-¿Qué te puedo dar que no me hayas dado Tú?
-Re            La              Sol         La
-¿Qué te puedo decir que no me hayas dicho Tú?
-Re                   La        Sim            Sol
-¿Qué puedo hacer por ti, si yo no puedo hacer nada?
-Re                   La                Sol    La
-Si yo no puedo hacer nada si no es por ti, mi Dios.
-Sol         La  Re          Sim
-TODO LO QUE SE, TODO LO QUE SOY,
-Sol         La       Re    Re7
-TODO LO QUE TENGO ES TUYO (bis)</pre>
+<img src='cancion_82.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>¿Qué te puedo dar que no me hayas dado Tú?</td><td>Re → ¿Qué (pos 0)<br>La → que (pos 18)<br>Sim → me (pos 25)<br>Sol → Tú? (pos 39)</td><td> Re               La     Sim           Sol</td></tr><tr><td>¿Qué te puedo decir que no me hayas dicho Tú?</td><td>Re → ¿Qué (pos 0)<br>La → que (pos 20)<br>Sol → hayas (pos 30)<br>La → ? (pos 45)</td><td> Re                 La        Sol            La</td></tr><tr><td>¿Qué puedo hacer por ti, si yo no puedo hacer nada?</td><td>Re → ¿Qué (pos 0)<br>La → si (pos 25)<br>Sim → puedo (pos 34)<br>Sol → nada? (pos 46)</td><td> Re                      La       Sim         Sol</td></tr><tr><td>Si yo no puedo hacer nada si no es por ti, mi Dios.</td><td>Re → yo (pos 3)<br>La → si (pos 26)<br>Sol → mi (pos 43)<br>La → ? (pos 51)</td><td>   Re                     La               Sol     La</td></tr><tr><td>TODO LO QUE SE, TODO LO QUE SOY,</td><td>Sol → TODO (pos 0)<br>La → QUE (pos 8)<br>Re → SE, (pos 12)<br>Sim → QUE (pos 24)</td><td> Sol    La  Re          Sim</td></tr><tr><td>TODO LO QUE TENGO ES TUYO (bis)</td><td>Sol → TODO (pos 0)<br>La → QUE (pos 8)<br>Re → TUYO (pos 21)<br>Re7 → (bis) (pos 26)</td><td> Sol    La           Re   Re7</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">Re            La            Sim            Sol
+<pre class="nuevo"> Re               La     Sim           Sol
 ¿Qué te puedo dar que no me hayas dado Tú?
-Re            La              Sol         La
+ Re                 La        Sol            La
 ¿Qué te puedo decir que no me hayas dicho Tú?
-Re                   La        Sim            Sol
+ Re                      La       Sim         Sol
 ¿Qué puedo hacer por ti, si yo no puedo hacer nada?
-Re                   La                Sol    La
+   Re                     La               Sol     La
 Si yo no puedo hacer nada si no es por ti, mi Dios.
-Sol         La  Re          Sim
+ Sol    La  Re          Sim
 TODO LO QUE SE, TODO LO QUE SOY,
-Sol         La       Re    Re7
+ Sol    La           Re   Re7
 TODO LO QUE TENGO ES TUYO (bis)</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;La&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;Sim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 6</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; entre dos palabras; más cercano por centro -&gt; palabra 6</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 11</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; entre dos palabras; más cercano por centro -&gt; palabra 5</li></ul>
 </body>
 </html>

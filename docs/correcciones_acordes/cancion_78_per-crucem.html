@@ -16,105 +16,32 @@
 </style>
 </head>
 <body>
-<h1>PER CRUCEM — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>PER CRUCEM — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/per-crucem.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/per-crucem.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>Rem
-
-Solm
-
-Do
-
-Fa
-
-Sib
-
-Solm
-
-La
-
-Rem
-
-Per
-
-cru
-
-cem
-
-et passi
-
-o
-
-nem tu
-
-am
-
-Liberanos Domine, liberanos Domine, liberanos Domine,
-Domine
-
-Per crucem et passionem tuam
-
-Liberanos Domine, liberanos Domine, liberanos Domine,
-Domine
-
-Per sanctam resurrectionem tuam
-
-Liberanos Domine, liberanos Domine, liberanos Domine,
-Domine</pre>
+<img src='cancion_78.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Per cru cem et passi o nem tu am</td><td>Rem → Per (pos 0)<br>Solm → cru (pos 4)<br>Do → cru (pos 4)<br>Fa → cem (pos 8)<br>Sib → et (pos 12)<br>Solm → passi (pos 15)<br>La → nem (pos 23)<br>Rem → am (pos 30)</td><td> Rem Solm Do Fa Sib Solm La   Rem</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">Rem
+<pre class="nuevo"> Rem Solm Do Fa Sib Solm La   Rem
+Per cru cem et passi o nem tu am
 
-Solm
-
-Do
-
-Fa
-
-Sib
-
-Solm
-
-La
-
-Rem
-
-Per
-
-cru
-
-cem
-
-et passi
-
-o
-
-nem tu
-
-am
-
-Liberanos Domine, liberanos Domine, liberanos Domine,
-Domine
+Liberanos Domine, liberanos Domine, liberanos Domine, Domine
 
 Per crucem et passionem tuam
 
-Liberanos Domine, liberanos Domine, liberanos Domine,
-Domine
+Liberanos Domine, liberanos Domine, liberanos Domine, Domine
 
 Per sanctam resurrectionem tuam
 
-Liberanos Domine, liberanos Domine, liberanos Domine,
-Domine</pre>
+Liberanos Domine, liberanos Domine, liberanos Domine, Domine</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Solm&#x27; entre dos palabras; más cercano por centro -&gt; palabra 1</li><li>acorde &#x27;Do&#x27; entre dos palabras; más cercano por centro -&gt; palabra 1</li><li>acorde &#x27;Fa&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>acorde &#x27;Rem&#x27; entre dos palabras; más cercano por centro -&gt; palabra 8</li><li>dos o más acordes sobre la palabra 1 (&#x27;cru&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;cru&#x27;)</li></ul>
 </body>
 </html>

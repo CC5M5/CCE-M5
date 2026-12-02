@@ -16,99 +16,31 @@
 </style>
 </head>
 <body>
-<h1>NADA NOS SEPARARÁ — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>NADA NOS SEPARARÁ — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/nada-nos-separara.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/nada-nos-separara.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>La
-
-Re
-
-La
-
-Re
-
-Nada nos separará,
-
-La
-
-Re
-
-La
-
-Re
-
-nada nos separará,
-
-La
-
-Mi
-
-Fa#m
-
-Do#m
-
-nada nos separará,
-
-Sim
-
-Mi
-
-La
-
-Re La….
-
-del Amor de Dios.</pre>
+<img src='cancion_61.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Nada nos separará,</td><td>La → Nada (pos 0)<br>Re → nos (pos 5)<br>La → separará, (pos 9)<br>Re → separará, (pos 9)</td><td> La  Re  La Re</td></tr><tr><td>nada nos separará,</td><td>La → nada (pos 0)<br>Re → nos (pos 5)<br>La → separará, (pos 9)<br>Re → separará, (pos 9)</td><td> La  Re  La Re</td></tr><tr><td>nada nos separará,</td><td>La → nada (pos 0)<br>Mi → nos (pos 5)<br>Fa#m → separará, (pos 9)<br>Do#m → separará, (pos 9)</td><td> La  Mi  Fa#m Do#m</td></tr><tr><td>del Amor de Dios.</td><td>Sim → del (pos 0)<br>Mi → Amor (pos 4)<br>La → de (pos 9)<br>Re → Dios. (pos 12)<br>La…. → ? (pos 17)</td><td> Sim Mi  La Re   La….</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">La
-
-Re
-
-La
-
-Re
-
+<pre class="nuevo"> La  Re  La Re
 Nada nos separará,
 
-La
-
-Re
-
-La
-
-Re
-
+ La  Re  La Re
 nada nos separará,
 
-La
-
-Mi
-
-Fa#m
-
-Do#m
-
+ La  Mi  Fa#m Do#m
 nada nos separará,
 
-Sim
-
-Mi
-
-La
-
-Re La….
-
+ Sim Mi  La Re   La….
 del Amor de Dios.</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>dos o más acordes sobre la palabra 2 (&#x27;separará,&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;separará,&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;separará,&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;separará,&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;separará,&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;separará,&#x27;)</li><li>acorde &#x27;La….&#x27; tras la última palabra; posición al final de la línea</li></ul>
 </body>
 </html>
