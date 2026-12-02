@@ -16,59 +16,39 @@
 </style>
 </head>
 <body>
-<h1>HE VENIDO A SERVIR — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>HE VENIDO A SERVIR — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/he-venido-servir-c2.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/he-venido-servir-c2.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>Sol   Do         Re
-Quien quiera ser grande,
-Sol   Do           Re
-quien quiera ser el primero,
-Mim               Re
-sea el esclavo de todos,
-Mim        Re
-sea el más pequeño.
-        Sol    Do     Re
-No he venido a ser servido,
-         Do        Sol
-que he venido a servir
-    Do              Re
-y a dar la vida por todos
-     Do                 Re
-para que todos puedan vivir (2)
-
-        Sol Do  Re
-en plenitud       (3).</pre>
+<img src='cancion_44.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Quien quiera ser grande,</td><td>Sol → Quien (pos 0)<br>Do → quiera (pos 6)<br>Re → grande, (pos 17)</td><td> Sol  Do         Re</td></tr><tr><td>quien quiera ser el primero,</td><td>Sol → quiera (pos 6)<br>Do → ser (pos 13)<br>Re → primero, (pos 20)</td><td>      Sol    Do     Re</td></tr><tr><td>sea el esclavo de todos,</td><td>Mim → sea (pos 0)<br>Re → todos, (pos 18)</td><td> Mim              Re</td></tr><tr><td>sea el más pequeño.</td><td>Mim → sea (pos 0)<br>Re → pequeño. (pos 11)</td><td> Mim       Re</td></tr><tr><td>No he venido a ser servido,</td><td>Sol → venido (pos 6)<br>Do → ser (pos 15)<br>Re → servido, (pos 19)</td><td>      Sol      Do  Re</td></tr><tr><td>que he venido a servir</td><td>Do → venido (pos 7)<br>Sol → ? (pos 22)</td><td>       Do             Sol</td></tr><tr><td>y a dar la vida por todos</td><td>Do → dar (pos 4)<br>Re → todos (pos 20)</td><td>    Do              Re</td></tr><tr><td>para que todos puedan vivir (2)</td><td>Do → que (pos 5)<br>Re → vivir (pos 22)</td><td>     Do               Re</td></tr><tr><td>en plenitud (3).</td><td>Sol → (3). (pos 12)<br>Do → ? (pos 16)<br>Re → ? (pos 16)</td><td>            Sol Do Re</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">Sol   Do         Re
+<pre class="nuevo"> Sol  Do         Re
 Quien quiera ser grande,
-Sol   Do           Re
+      Sol    Do     Re
 quien quiera ser el primero,
-Mim               Re
+ Mim              Re
 sea el esclavo de todos,
-Mim        Re
+ Mim       Re
 sea el más pequeño.
-        Sol    Do     Re
+      Sol      Do  Re
 No he venido a ser servido,
-         Do        Sol
+       Do             Sol
 que he venido a servir
-    Do              Re
+    Do              Re
 y a dar la vida por todos
-     Do                 Re
+     Do               Re
 para que todos puedan vivir (2)
 
-        Sol Do  Re
-en plenitud       (3).</pre>
+            Sol Do Re
+en plenitud (3).</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Re&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;Sol&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>acorde &#x27;Do&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li></ul>
 </body>
 </html>

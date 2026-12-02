@@ -16,57 +16,38 @@
 </style>
 </head>
 <body>
-<h1>DÉJAME BUSCARTE — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>DÉJAME BUSCARTE — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/dejame-buscarte.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/dejame-buscarte.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>intro:
-Re Sol Re Sol
-Re La Sim
-Déjame buscarte en el viento
-Sol Re La La7
-Y descubrir que eres Tú el que sopla
-Re La Sim
-Déjame buscarte en la lluvia
-Sol Re La La7
-Y descubrir que eres Tú, el que llora.
-Sol La 
-Para entender
-Re La Sim
-Que soy una obra tuya
-Sol
-Y levantar mi voz,
-Solm La Re
-Y levantar mi voz a Ti.</pre>
+<img src='cancion_27.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td></td><td></td><td>Re Sol Re Sol</td></tr><tr><td>Déjame buscarte en el viento</td><td>Re → Déjame (pos 0)<br>La → buscarte (pos 7)<br>Sim → viento (pos 22)</td><td> Re    La             Sim</td></tr><tr><td>Y descubrir que eres Tú el que sopla</td><td>Sol → Y (pos 0)<br>Re → eres (pos 16)<br>La → el (pos 24)<br>La7 → que (pos 27)</td><td> Sol            Re      La La7</td></tr><tr><td>Déjame buscarte en la lluvia</td><td>Re → Déjame (pos 0)<br>La → buscarte (pos 7)<br>Sim → lluvia (pos 22)</td><td> Re    La             Sim</td></tr><tr><td>Y descubrir que eres Tú, el que llora.</td><td>Sol → Y (pos 0)<br>Re → eres (pos 16)<br>La → Tú, (pos 21)<br>La7 → que (pos 28)</td><td> Sol            Re   La     La7</td></tr><tr><td>Para entender</td><td>Sol → Para (pos 0)<br>La → entender (pos 5)</td><td> Sol La</td></tr><tr><td>Que soy una obra tuya</td><td>Re → una (pos 8)<br>La → obra (pos 12)<br>Sim → tuya (pos 17)</td><td>        Re  La   Sim</td></tr><tr><td>Y levantar mi voz,</td><td>Sol → Y (pos 0)</td><td> Sol</td></tr><tr><td>Y levantar mi voz a Ti.</td><td>Solm → Y (pos 0)<br>La → voz (pos 14)<br>Re → a (pos 18)</td><td> Solm         La  Re</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
 <pre class="nuevo">intro:
 Re Sol Re Sol
-Re La Sim
+ Re    La             Sim
 Déjame buscarte en el viento
-Sol Re La La7
+ Sol            Re      La La7
 Y descubrir que eres Tú el que sopla
-Re La Sim
+ Re    La             Sim
 Déjame buscarte en la lluvia
-Sol Re La La7
+ Sol            Re   La     La7
 Y descubrir que eres Tú, el que llora.
-Sol La 
+ Sol La
 Para entender
-Re La Sim
+        Re  La   Sim
 Que soy una obra tuya
-Sol
+ Sol
 Y levantar mi voz,
-Solm La Re
+ Solm         La  Re
 Y levantar mi voz a Ti.</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;La&#x27; entre dos palabras; más cercano por centro -&gt; palabra 5</li><li>acorde &#x27;Sim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;Sim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;La&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li></ul>
 </body>
 </html>
