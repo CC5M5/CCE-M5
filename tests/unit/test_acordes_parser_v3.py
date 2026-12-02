@@ -105,3 +105,92 @@ def test_es_texto_mayuscula() -> None:
     parser = ap3.AcordesParser()
     assert parser._es_texto_mayuscula("TODO MAYUS") is True
     assert parser._es_texto_mayuscula("Todo mixto") is False
+
+
+def test_notacion_alteracion_final() -> None:
+    """Reconoce alteraciones finales (Fam#, Dom#) y extensión 6 (Lam6)."""
+    parser = ap3.AcordesParser()
+    assert parser.es_linea_de_acordes("Fam# Mi La Re Mi Fam#") is True
+    assert parser.es_linea_de_acordes("Dom# La Mi Re") is True
+    assert parser.es_linea_de_acordes("Lam6 Si7 Mim") is True
+    acordes = parser.extraer_acordes_de_linea("Fam#   Lam6")
+    assert [a.acorde for a in acordes] == ["Fam#", "Lam6"]
+
+
+def test_notacion_dim_aug_solos() -> None:
+    """Reconoce dim/aug como acordes autónomos."""
+    parser = ap3.AcordesParser()
+    assert parser.es_linea_de_acordes("Do dim Mi Sol7") is True
+    assert parser.es_linea_de_acordes("Lam aug") is True
+    acordes = parser.extraer_acordes_de_linea("Do dim Mi")
+    assert [a.acorde for a in acordes] == ["Do", "dim", "Mi"]
+
+
+def test_notacion_guiones() -> None:
+    """Tokens unidos por guion (Do-Fa-Do, Re-Re7) son línea de acordes válida."""
+    parser = ap3.AcordesParser()
+    assert parser.es_linea_de_acordes("Do-Fa-Do Do-Fa-Do") is True
+    assert parser.es_linea_de_acordes("Re-Re7 Re") is True
+    acordes = parser.extraer_acordes_de_linea("Do-Fa-Do")
+    assert [a.acorde for a in acordes] == ["Do", "Fa", "Do"]
+
+
+def test_notacion_puntos_y_ellipsis() -> None:
+    """Puntos finales (Lam…, Do Fa Do Fa..., Re La….) no invalidan una línea de acordes."""
+    parser = ap3.AcordesParser()
+    assert parser.es_linea_de_acordes("Sol Re Do Re Lam…") is True
+    assert parser.es_linea_de_acordes("Do Fa Do Fa...") is True
+    assert parser.es_linea_de_acordes("Sim Mi La Re La….") is True
+    assert parser.es_linea_de_acordes("Do Re Mi.") is False
+    acordes = parser.extraer_acordes_de_linea("Sim Mi La Re La….")
+    assert [a.acorde for a in acordes] == ["Sim", "Mi", "La", "Re", "La"]
+
+
+def test_linea_acordes_no_con_falsos_positivos() -> None:
+    """Palabras normales con guion o punto no se toman como acordes."""
+    parser = ap3.AcordesParser()
+    assert parser.es_linea_de_acordes("esto no es un acorde") is False
+    assert parser.es_linea_de_acordes("a-bajo es un lugar") is False
+    assert parser.es_linea_de_acordes("MimFa") is False
+
+
+def test_grupo_parentes_con_acordes() -> None:
+    """Grupos entre paréntesis con acordes o marcadores son válidos en una línea de acordes.
+
+    Los ':' dentro del grupo ("2ª: Sol La Re") no se tratan como etiqueta de
+    sección. Líneas que solo tienen grupos con acordes también son líneas de
+    acordes (p. ej. "(Mi )", "(Sol Re x4)").
+    """
+    parser = ap3.AcordesParser()
+    assert parser.es_linea_de_acordes("Sol Mim La La7 (2ª: Sol La Re)") is True
+    assert parser.es_linea_de_acordes("Am Dm E7 (E7 Am)") is True
+    assert parser.es_linea_de_acordes("Do Re Sol Mim Do Re Sol (Sol Re x4)") is True
+    assert parser.es_linea_de_acordes("Do Rem Fa Do SoL Do (Mi )") is True
+    assert parser.es_linea_de_acordes("Rem Sol Do (2ª vez: Lam)") is True
+    assert parser.es_linea_de_acordes("(Mi )") is True
+    assert parser.es_linea_de_acordes("(Sol Re x4)") is True
+    assert parser.es_linea_de_acordes("(La7 )") is True
+    # Grupos que son solo marcador de repetición: no son línea de acordes.
+    assert parser.es_linea_de_acordes("(BIS)") is False
+    assert parser.es_linea_de_acordes("(x3)") is False
+    # Grupos con contenido que no es acorde ni marcador: no son línea de acordes.
+    assert parser.es_linea_de_acordes("Do Fa (esto no es un acorde)") is False
+
+
+def test_extraer_acordes_con_grupo_parentes() -> None:
+    """Los acordes dentro de un grupo entre paréntesis se extraen con su posición."""
+    parser = ap3.AcordesParser()
+    acordes = parser.extraer_acordes_de_linea("Sol Mim La La7 (2ª: Sol La Re)")
+    assert [a.acorde for a in acordes] == ["Sol", "Mim", "La", "La7", "Sol", "La", "Re"]
+
+
+def test_parsear_cancion_con_grupo_parentes() -> None:
+    """Una línea de acordes con grupo entre paréntesis se empareja con la letra."""
+    parser = ap3.AcordesParser()
+    resultado = parser.parsear_cancion_completa(
+        "Sol Mim La La7 (2ª: Sol La Re)\nLA GRACIA DE SU SALVACIÓN. (BIS)"
+    )
+    tipos = [linea.tipo for linea in resultado]
+    assert "acordes_letra" in tipos
+    acordes_letra = [linea for linea in resultado if linea.tipo == "acordes_letra"][0]
+    assert [a.acorde for a in acordes_letra.acordes] == ["Sol", "Mim", "La", "La7", "Sol", "La", "Re"]
