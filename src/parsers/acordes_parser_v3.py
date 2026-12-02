@@ -233,7 +233,7 @@ class AcordesParser:
             return False
 
         # Descartar líneas con signos de puntuación típicos de letra.
-        # Se permite ':' cuando va seguido de una etiqueta de sección (Intro:, Estribillo:...) 
+        # Se permite ':' cuando va seguido de una etiqueta de sección (Intro:, Estribillo:...)
         # seguida de acordes. El ':' solo en etiquetas de sección no invalida la línea.
         # Los puntos finales de la línea (p. ej. "Do Fa Do Fa...", "Lam…" o "Re La….")
         # no invalidan; un punto simple ("Do Re Mi.") sí la descarta.

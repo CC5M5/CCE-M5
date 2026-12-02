@@ -44,8 +44,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.parsers.acordes_parser_v3 import (
-    AcordesParser,
     _METADATA_RES,
+    AcordesParser,
     limpiar_texto_cancion,
 )
 
@@ -73,9 +73,7 @@ def _es_metadatos(texto: str) -> bool:
         return True
     # "escuchar /" y variantes: el botón de navegación aparece como texto suelto.
     palabras = texto.strip().split()
-    if palabras and palabras[0].lower() == "escuchar":
-        return True
-    return False
+    return bool(palabras) and palabras[0].lower() == "escuchar"
 
 
 def _grupos_acordes_por_token(chords: list[dict]) -> list[dict]:
@@ -333,7 +331,7 @@ def procesar_cancion_normalizada(letra_db, data, titulo=""):
     sm = SequenceMatcher(None, db_words, page_words)
     page_to_db = [None] * len(page_words)
     for block in sm.get_matching_blocks():
-        for i, j in zip(range(block.a, block.a + block.size), range(block.b, block.b + block.size)):
+        for i, j in zip(range(block.a, block.a + block.size), range(block.b, block.b + block.size), strict=True):
             page_to_db[j] = i
     last_db = None
     any_db = [v for v in page_to_db if v is not None]
@@ -438,15 +436,15 @@ def procesar_cancion_normalizada(letra_db, data, titulo=""):
 
     # 8. Validar el texto nuevo con el parser.
     estructura = parser.parsear_cancion_completa(new_text)
-    letras_nuevas = [l.letra for l in estructura if l.tipo in ("letra", "acordes_letra")]
+    letras_nuevas = [linea.letra for linea in estructura if linea.tipo in ("letra", "acordes_letra")]
     if titulo_texto is not None and letras_nuevas and letras_nuevas[0] == titulo_texto:
         letras_nuevas = letras_nuevas[1:]
-    letras_nuevas = [l for l in letras_nuevas if l not in secciones]
-    if [w for l in letras_nuevas for w in _palabras(l)] != page_words:
+    letras_nuevas = [linea for linea in letras_nuevas if linea not in secciones]
+    if [w for linea in letras_nuevas for w in _palabras(linea)] != page_words:
         errors.append("la letra reconstruida no coincide con la página")
-    for l in estructura:
-        if l.tipo in ("acordes", "acordes_letra") and not l.acordes:
-            errors.append(f"línea de acordes sin acordes reconocidos: '{l.acordes_raw}'")
+    for linea in estructura:
+        if linea.tipo in ("acordes", "acordes_letra") and not linea.acordes:
+            errors.append(f"línea de acordes sin acordes reconocidos: '{linea.acordes_raw}'")
 
     return {"new_text": new_text, "ok": not errors, "errors": errors, "ambiguities": ambiguities, "pairs": pairs, "ratio": ratio}
 

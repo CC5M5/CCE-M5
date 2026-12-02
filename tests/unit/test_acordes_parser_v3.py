@@ -192,5 +192,5 @@ def test_parsear_cancion_con_grupo_parentes() -> None:
     )
     tipos = [linea.tipo for linea in resultado]
     assert "acordes_letra" in tipos
-    acordes_letra = [l for l in resultado if l.tipo == "acordes_letra"][0]
+    acordes_letra = [linea for linea in resultado if linea.tipo == "acordes_letra"][0]
     assert [a.acorde for a in acordes_letra.acordes] == ["Sol", "Mim", "La", "La7", "Sol", "La", "Re"]
