@@ -16,31 +16,20 @@
 </style>
 </head>
 <body>
-<h1>A TU AMPARO Y PROTECCIÓN — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>A TU AMPARO Y PROTECCIÓN — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://ccem5music.blogspot.com/p/a-tu-amparo-y-proteccion.html" target="_blank">https://ccem5music.blogspot.com/p/a-tu-amparo-y-proteccion.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre> Do  Sol      Lam Fa
-A TU AMPARO Y PROTECCIÓN,
- Do      Sol   Fa Sol
-MADRE DE DIOS, ACUDIMOS.
- Lam Mim    Fa
-NO DESOIGAS NUESTROS RUEGOS
-  Sol          Do
-Y DE TODOS LOS PELIGROS,
-       Fa         Sol
-VIRGEN GLORIOSA Y BENDITA,
- Sol7              Do (Sol7 si BIS)
-DEFIENDE SIEMPRE A TUS HIJOS</pre>
+<img src='cancion_2.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td></td><td></td><td>Do</td></tr><tr><td>A TU AMPARO Y PROTECCIÓN,</td><td>Do → A (pos 0)<br>Sol → AMPARO (pos 5)<br>Lam → PROTECCIÓN, (pos 14)<br>Fa → PROTECCIÓN, (pos 14)</td><td> Do  Sol      Lam Fa</td></tr><tr><td>MADRE DE DIOS, ACUDIMOS.</td><td>Do → MADRE (pos 0)<br>Sol → DIOS, (pos 9)<br>Fa → ACUDIMOS. (pos 15)<br>Sol → ACUDIMOS. (pos 15)</td><td> Do      Sol   Fa Sol</td></tr><tr><td>NO DESOIGAS NUESTROS RUEGOS</td><td>Lam → NO (pos 0)<br>Mim → DESOIGAS (pos 3)<br>Fa → NUESTROS (pos 12)</td><td> Lam Mim    Fa</td></tr><tr><td>Y DE TODOS LOS PELIGROS,</td><td>Sol → DE (pos 2)<br>Do → PELIGROS, (pos 15)</td><td>  Sol          Do</td></tr><tr><td>VIRGEN GLORIOSA Y BENDITA,</td><td>Fa → GLORIOSA (pos 7)<br>Sol → BENDITA, (pos 18)</td><td>       Fa         Sol</td></tr><tr><td>DEFIENDE SIEMPRE A TUS HIJOS</td><td>Sol7 → DEFIENDE (pos 0)<br>Do → TUS (pos 19)</td><td> Sol7              Do (Sol7 si BIS)</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo"> Do  Sol      Lam Fa
+<pre class="nuevo">/ /
+Do
+ Do  Sol      Lam Fa
 A TU AMPARO Y PROTECCIÓN,
  Do      Sol   Fa Sol
 MADRE DE DIOS, ACUDIMOS.
@@ -53,8 +42,8 @@ VIRGEN GLORIOSA Y BENDITA,
  Sol7              Do (Sol7 si BIS)
 DEFIENDE SIEMPRE A TUS HIJOS</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>los acordes no coinciden con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>dos o más acordes sobre la palabra 4 (&#x27;PROTECCIÓN,&#x27;)</li><li>dos o más acordes sobre la palabra 4 (&#x27;PROTECCIÓN,&#x27;)</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>dos o más acordes sobre la palabra 3 (&#x27;ACUDIMOS.&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;ACUDIMOS.&#x27;)</li></ul>
 </body>
 </html>

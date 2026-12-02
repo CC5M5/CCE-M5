@@ -16,199 +16,44 @@
 </style>
 </head>
 <body>
-<h1>HOLA, JESÚS — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>HOLA, JESÚS — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/hola-jesus.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/hola-jesus.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>Re
-
-Sol
-
-Re
-
-HOLA
-JESÚS, TE SALUDAMOS,
-
-Sol
-
-Re
-
-Sol
-
-La
-
-TE DAMOS
-GRACIAS POR NUESTRA ESCUELA.
-
-Re
-
-Sol
-
-Re
-
-CALASANZ
-ES NUESTRO AMIGO
-
-Sol
-
-Re
-
-La
-
-Re
-
-Y MARÍA
-NUESTRA MAMÁ. (bis)
-
-Sol
-
-Re
-
-Sol
-
-Re
-
-Sol
-
-Mi
-
-La
-
-Vamos a
-aprender muchas cosas juntos:
-
-Sol Re
-
-Sol
-
-Re
-
-Sol
-
-Mi
-
-La
-
-a
-jugar,
-
-a
-
-reír, para
-
-ser felices.
-
-HOLA
-JESÚS…
-
-Celebrar,
-compartir nuestra alegría.
-
-Corre y
-ven a cantar, únete a nosotros.
-
-HOLA
-JESÚS…</pre>
+<img src='cancion_45.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>HOLA JESÚS, TE SALUDAMOS,</td><td>Re → HOLA (pos 0)<br>Sol → SALUDAMOS, (pos 15)<br>Re → SALUDAMOS, (pos 15)</td><td> Re            Sol Re</td></tr><tr><td>TE DAMOS GRACIAS POR NUESTRA ESCUELA.</td><td>Sol → TE (pos 0)<br>Re → POR (pos 17)<br>Sol → ESCUELA. (pos 29)<br>La → ? (pos 37)</td><td> Sol             Re          Sol     La</td></tr><tr><td>CALASANZ ES NUESTRO AMIGO</td><td>Re → CALASANZ (pos 0)<br>Sol → CALASANZ (pos 0)<br>Re → ? (pos 25)</td><td> Re Sol                  Re</td></tr><tr><td>Y MARÍA NUESTRA MAMÁ. (bis)</td><td>Sol → Y (pos 0)<br>Re → MARÍA (pos 2)<br>La → MAMÁ. (pos 16)<br>Re → (bis) (pos 22)</td><td> Sol Re         La    Re</td></tr><tr><td>Vamos a aprender muchas cosas juntos:</td><td>Sol → Vamos (pos 0)<br>Re → Vamos (pos 0)<br>Sol → muchas (pos 17)<br>Re → muchas (pos 17)<br>Sol → cosas (pos 24)<br>Mi → juntos: (pos 30)<br>La → ? (pos 37)</td><td> Sol Re          Sol Re Sol   Mi     La</td></tr><tr><td>a jugar, a reír, para ser felices.</td><td>Sol → a (pos 0)<br>Re → jugar, (pos 2)<br>Sol → a (pos 9)<br>Re → reír, (pos 11)<br>Sol → para (pos 17)<br>Mi → ser (pos 22)<br>La → felices. (pos 26)</td><td> Sol Re  Sol Re  Sol  Mi  La</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">Re
+<pre class="nuevo"> Re            Sol Re
+HOLA JESÚS, TE SALUDAMOS,
 
-Sol
+ Sol             Re          Sol     La
+TE DAMOS GRACIAS POR NUESTRA ESCUELA.
 
-Re
+ Re Sol                  Re
+CALASANZ ES NUESTRO AMIGO
 
-HOLA
-JESÚS, TE SALUDAMOS,
+ Sol Re         La    Re
+Y MARÍA NUESTRA MAMÁ. (bis)
 
-Sol
+ Sol Re          Sol Re Sol   Mi     La
+Vamos a aprender muchas cosas juntos:
+ Sol Re  Sol Re  Sol  Mi  La
+a jugar, a reír, para ser felices.
 
-Re
+HOLA JESÚS…
 
-Sol
+Celebrar, compartir nuestra alegría.
 
-La
+Corre y ven a cantar, únete a nosotros.
 
-TE DAMOS
-GRACIAS POR NUESTRA ESCUELA.
-
-Re
-
-Sol
-
-Re
-
-CALASANZ
-ES NUESTRO AMIGO
-
-Sol
-
-Re
-
-La
-
-Re
-
-Y MARÍA
-NUESTRA MAMÁ. (bis)
-
-Sol
-
-Re
-
-Sol
-
-Re
-
-Sol
-
-Mi
-
-La
-
-Vamos a
-aprender muchas cosas juntos:
-
-Sol Re
-
-Sol
-
-Re
-
-Sol
-
-Mi
-
-La
-
-a
-jugar,
-
-a
-
-reír, para
-
-ser felices.
-
-HOLA
-JESÚS…
-
-Celebrar,
-compartir nuestra alegría.
-
-Corre y
-ven a cantar, únete a nosotros.
-
-HOLA
-JESÚS…</pre>
+HOLA JESÚS…</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>dos o más acordes sobre la palabra 3 (&#x27;SALUDAMOS,&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;SALUDAMOS,&#x27;)</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Re&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;CALASANZ&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;CALASANZ&#x27;)</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;Vamos&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Vamos&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;muchas&#x27;)</li><li>dos o más acordes sobre la palabra 3 (&#x27;muchas&#x27;)</li><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li></ul>
 </body>
 </html>

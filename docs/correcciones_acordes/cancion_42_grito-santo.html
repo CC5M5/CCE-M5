@@ -16,136 +16,60 @@
 </style>
 </head>
 <body>
-<h1>GRITO SANTO — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>GRITO SANTO — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/grito-santo.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/grito-santo.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>Mim
-
-Hoy quiero proclamarte,
-
-Do
-
-quiero cantar a tu nombre
-santo,
-
-                 Re
-
-quiero bailar ante tu presencia
-
-Mim
-
-hasta morir.
-
-Y bendecirte, mi Dios; amarte,
-
-no detenerme hasta encontrarte
-
-buscar las sendas que me
-conducen
-
-hacia la luz.
-
-Mim
-
-Y GRITO SANTO, SANTO, SANTO.
-
-Do
-
-TÚ ERES SANTO, SANTO, SANTO.
-
-                        Re
-
-TÚ SIEMPRE SANTO, SANTO, SANTO;
-
-                       Mim
-
-SANTO ERES TÚ. (Bis)
-
-Siento en mí tu mirada
-
-que me traspasa hasta lo más
-hondo
-
-como una fuerza que me arrastra
-
-hacia tu cruz.
-
-Y allí me limpias, me
-purificas,
-
-sacas de mí el corazón de
-piedra
-
-y me transformas en criatura
-
-viva por ti.
-
-Y GRITO SANTO…</pre>
+<img src='cancion_42.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Hoy quiero proclamarte,</td><td>Mim → Hoy (pos 0)</td><td> Mim</td></tr><tr><td>quiero cantar a tu nombre santo,</td><td>Do → cantar (pos 7)</td><td>       Do</td></tr><tr><td>quiero bailar ante tu presencia</td><td>Re → bailar (pos 7)</td><td>       Re</td></tr><tr><td>hasta morir.</td><td>Mim → morir. (pos 6)</td><td>      Mim</td></tr><tr><td>Y GRITO SANTO, SANTO, SANTO.</td><td>Mim → SANTO, (pos 8)</td><td>        Mim</td></tr><tr><td>TÚ ERES SANTO, SANTO, SANTO.</td><td>Do → SANTO, (pos 8)</td><td>        Do</td></tr><tr><td>TÚ SIEMPRE SANTO, SANTO, SANTO;</td><td>Re → SANTO, (pos 11)</td><td>           Re</td></tr><tr><td>SANTO ERES TÚ. (Bis)</td><td>Mim → ERES (pos 6)</td><td>      Mim</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">Mim
-
+<pre class="nuevo"> Mim
 Hoy quiero proclamarte,
 
-Do
+       Do
+quiero cantar a tu nombre santo,
 
-quiero cantar a tu nombre
-santo,
-
-                 Re
-
+       Re
 quiero bailar ante tu presencia
 
-Mim
-
+      Mim
 hasta morir.
 
 Y bendecirte, mi Dios; amarte,
 
 no detenerme hasta encontrarte
 
-buscar las sendas que me
-conducen
+buscar las sendas que me conducen
 
 hacia la luz.
 
-Mim
-
+        Mim
 Y GRITO SANTO, SANTO, SANTO.
 
-Do
-
+        Do
 TÚ ERES SANTO, SANTO, SANTO.
 
-                        Re
-
+           Re
 TÚ SIEMPRE SANTO, SANTO, SANTO;
 
-                       Mim
-
+      Mim
 SANTO ERES TÚ. (Bis)
 
 Siento en mí tu mirada
 
-que me traspasa hasta lo más
-hondo
+que me traspasa hasta lo más hondo
 
 como una fuerza que me arrastra
 
 hacia tu cruz.
 
-Y allí me limpias, me
-purificas,
+Y allí me limpias, me purificas,
 
-sacas de mí el corazón de
-piedra
+sacas de mí el corazón de piedra
 
 y me transformas en criatura
 
@@ -153,8 +77,8 @@ viva por ti.
 
 Y GRITO SANTO…</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Mim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>acorde &#x27;Do&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li></ul>
 </body>
 </html>

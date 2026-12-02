@@ -16,97 +16,43 @@
 </style>
 </head>
 <body>
-<h1>EN MOMENTOS ASÍ — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>EN MOMENTOS ASÍ — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/en-momentos-asi.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/en-momentos-asi.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>    Do      Lam   Fa
-Sol
-
-En momentos asi levanto mi voz
-
-Fa     Sol     Do
-Sol7
-
-Levanto mi canto a Cristo
-
-Do    Lam    Fa
-Sol
-
-En momentos asi levanto mi ser
-
-Fa      Sol      Do
-Do7
-
-Levanto mis manos a El
-
-                Fa Sol Do
-Lam
-
-CUANTO TE AMO DIOS
-
-                Fa Sol Do
-Lam
-
-CUANTO TE AMO DIOS
-
-                Fa Sol Do
-Lam
-
-CUANTO TE AMO
-
-             Fa Sol Do
-
-DIOS, TE AMO</pre>
+<img src='cancion_34.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>En momentos asi levanto mi voz</td><td>Do → En (pos 0)<br>Lam → momentos (pos 3)<br>Fa → momentos (pos 3)<br>Sol → levanto (pos 16)</td><td> Do Lam Fa      Sol</td></tr><tr><td>Levanto mi canto a Cristo</td><td>Fa → Levanto (pos 0)<br>Sol → Levanto (pos 0)<br>Do → canto (pos 11)<br>Sol7 → canto (pos 11)</td><td> Fa Sol    Do Sol7</td></tr><tr><td>En momentos asi levanto mi ser</td><td>Do → En (pos 0)<br>Lam → momentos (pos 3)<br>Fa → asi (pos 12)<br>Sol → levanto (pos 16)</td><td> Do Lam     Fa  Sol</td></tr><tr><td>Levanto mis manos a El</td><td>Fa → Levanto (pos 0)<br>Sol → Levanto (pos 0)<br>Do → manos (pos 12)<br>Do7 → manos (pos 12)</td><td> Fa Sol     Do Do7</td></tr><tr><td>CUANTO TE AMO DIOS</td><td>Fa → CUANTO (pos 0)<br>Sol → TE (pos 7)<br>Do → AMO (pos 10)<br>Lam → DIOS (pos 14)</td><td> Fa    Sol Do Lam</td></tr><tr><td>CUANTO TE AMO DIOS</td><td>Fa → CUANTO (pos 0)<br>Sol → TE (pos 7)<br>Do → AMO (pos 10)<br>Lam → DIOS (pos 14)</td><td> Fa    Sol Do Lam</td></tr><tr><td>CUANTO TE AMO</td><td>Fa → CUANTO (pos 0)<br>Sol → TE (pos 7)<br>Do → AMO (pos 10)<br>Lam → ? (pos 13)</td><td> Fa    Sol Do Lam</td></tr><tr><td>DIOS, TE AMO</td><td>Fa → TE (pos 6)<br>Sol → AMO (pos 9)<br>Do → AMO (pos 9)</td><td>      Fa Sol Do</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">    Do      Lam   Fa
-Sol
-
+<pre class="nuevo"> Do Lam Fa      Sol
 En momentos asi levanto mi voz
 
-Fa     Sol     Do
-Sol7
-
+ Fa Sol    Do Sol7
 Levanto mi canto a Cristo
 
-Do    Lam    Fa
-Sol
-
+ Do Lam     Fa  Sol
 En momentos asi levanto mi ser
 
-Fa      Sol      Do
-Do7
-
+ Fa Sol     Do Do7
 Levanto mis manos a El
 
-                Fa Sol Do
-Lam
-
+ Fa    Sol Do Lam
 CUANTO TE AMO DIOS
 
-                Fa Sol Do
-Lam
-
+ Fa    Sol Do Lam
 CUANTO TE AMO DIOS
 
-                Fa Sol Do
-Lam
-
+ Fa    Sol Do Lam
 CUANTO TE AMO
 
-             Fa Sol Do
-
+      Fa Sol Do
 DIOS, TE AMO</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>dos o más acordes sobre la palabra 1 (&#x27;momentos&#x27;)</li><li>dos o más acordes sobre la palabra 1 (&#x27;momentos&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Levanto&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Levanto&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;canto&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;canto&#x27;)</li><li>acorde &#x27;Do&#x27; entre dos palabras; más cercano por centro -&gt; palabra 0</li><li>acorde &#x27;Fa&#x27; entre dos palabras; más cercano por centro -&gt; palabra 2</li><li>dos o más acordes sobre la palabra 0 (&#x27;Levanto&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Levanto&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;manos&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;manos&#x27;)</li><li>acorde &#x27;Lam&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 2 (&#x27;AMO&#x27;)</li><li>dos o más acordes sobre la palabra 2 (&#x27;AMO&#x27;)</li></ul>
 </body>
 </html>
