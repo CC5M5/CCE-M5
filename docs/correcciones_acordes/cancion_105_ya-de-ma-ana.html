@@ -16,127 +16,53 @@
 </style>
 </head>
 <body>
-<h1>YA DE MAÑANA — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>YA DE MAÑANA — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/ya-de-manana.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/ya-de-manana.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>La
-Fam#                  Dom# Re                Mi
-           Dom#
-
-YA DE MAÑANA OYES MI VOZ CUANDO ME PONGO ANTE TI,
-
-Fam#                Re
-
-ESPERÁNDOTE SEÑOR
-
-Sim7             Mi7                       La
-
-PORQUE YA DE MAÑANA OYES MI VOZ,
-
-Sim7            Mi7                       La
-
-PORQUE YA DE MAÑANA OYES MI VOZ.
-
-                            Dom# Fam#             Dom#
-
-Escucha mis palabras, oye
-mis lamentos,
-
-  Re                Sim
-                    Mi                  La
-    Mi
-
-cuando presento mi súplica
-ante ti,¡ Oh mi rey y mi Dios !,
-
-   La                 Dom#  Fam#
-Dom#
-
-Guíame oh Yahveh en tu
-justicia,
-
-     Re                    Sim                     Mi                La         Mi
-
-allana también  tu camino ante mí, ¡Oh mi rey y mi Dios !
-
-Los que aman tu nombre, los
-que a ti se acogen,
-
-se alegren, exulten por
-siempre y alborocen ¡ Oh mi rey y mi Dios !
-
-Escucha mis palabras oye
-mis lamentos,
-
-cuando presento mi súplica
-ante ti, ¡ Oh mi rey y mi Dios !
-
-...Tú en la noche, tarde... oyes mi voz...</pre>
+<img src='cancion_105.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>YA DE MAÑANA OYES MI VOZ CUANDO ME PONGO ANTE TI,</td><td>La → YA (pos 0)<br>Fam# → MAÑANA (pos 6)<br>Dom# → VOZ (pos 21)<br>Re → CUANDO (pos 25)<br>Mi → ME (pos 32)<br>Dom# → ANTE (pos 41)</td><td> La   Fam#           Dom# Re    Mi       Dom#</td></tr><tr><td>ESPERÁNDOTE SEÑOR</td><td>Fam# → ESPERÁNDOTE (pos 0)<br>Re → SEÑOR (pos 12)</td><td> Fam#       Re</td></tr><tr><td>PORQUE YA DE MAÑANA OYES MI VOZ,</td><td>Sim7 → PORQUE (pos 0)<br>Mi7 → MAÑANA (pos 13)<br>La → VOZ, (pos 28)</td><td> Sim7        Mi7            La</td></tr><tr><td>PORQUE YA DE MAÑANA OYES MI VOZ.</td><td>Sim7 → PORQUE (pos 0)<br>Mi7 → MAÑANA (pos 13)<br>La → VOZ. (pos 28)</td><td> Sim7        Mi7            La</td></tr><tr><td>Escucha mis palabras, oye mis lamentos,</td><td>Dom# → palabras, (pos 12)<br>Fam# → oye (pos 22)<br>Dom# → ? (pos 39)</td><td>            Dom#      Fam#             Dom#</td></tr><tr><td>cuando presento mi súplica ante ti,¡ Oh mi rey y mi Dios !,</td><td>Re → cuando (pos 0)<br>Sim → presento (pos 7)<br>Mi → ? (pos 59)<br>La → ? (pos 59)<br>Mi → ? (pos 59)</td><td> Re    Sim                                                 Mi La Mi</td></tr><tr><td>Guíame oh Yahveh en tu justicia,</td><td>La → Guíame (pos 0)<br>Dom# → Yahveh (pos 10)<br>Fam# → tu (pos 20)<br>Dom# → ? (pos 32)</td><td> La       Dom#      Fam#        Dom#</td></tr><tr><td>allana también tu camino ante mí, ¡Oh mi rey y mi Dios !</td><td>Re → allana (pos 0)<br>Sim → camino (pos 18)<br>Mi → ¡Oh (pos 34)<br>La → mi (pos 47)<br>Mi → ! (pos 55)</td><td> Re               Sim             Mi           La      Mi</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">La
-Fam#                  Dom# Re                Mi
-           Dom#
-
+<pre class="nuevo"> La   Fam#           Dom# Re    Mi       Dom#
 YA DE MAÑANA OYES MI VOZ CUANDO ME PONGO ANTE TI,
 
-Fam#                Re
-
+ Fam#       Re
 ESPERÁNDOTE SEÑOR
 
-Sim7             Mi7                       La
-
+ Sim7        Mi7            La
 PORQUE YA DE MAÑANA OYES MI VOZ,
 
-Sim7            Mi7                       La
-
+ Sim7        Mi7            La
 PORQUE YA DE MAÑANA OYES MI VOZ.
 
-                            Dom# Fam#             Dom#
+            Dom#      Fam#             Dom#
+Escucha mis palabras, oye mis lamentos,
 
-Escucha mis palabras, oye
-mis lamentos,
+ Re    Sim                                                 Mi La Mi
+cuando presento mi súplica ante ti,¡ Oh mi rey y mi Dios !,
 
-  Re                Sim
-                    Mi                  La
-    Mi
+ La       Dom#      Fam#        Dom#
+Guíame oh Yahveh en tu justicia,
 
-cuando presento mi súplica
-ante ti,¡ Oh mi rey y mi Dios !,
+ Re               Sim             Mi           La      Mi
+allana también tu camino ante mí, ¡Oh mi rey y mi Dios !
 
-   La                 Dom#  Fam#
-Dom#
+Los que aman tu nombre, los que a ti se acogen,
 
-Guíame oh Yahveh en tu
-justicia,
+se alegren, exulten por siempre y alborocen ¡ Oh mi rey y mi Dios !
 
-     Re                    Sim                     Mi                La         Mi
+Escucha mis palabras oye mis lamentos,
 
-allana también  tu camino ante mí, ¡Oh mi rey y mi Dios !
-
-Los que aman tu nombre, los
-que a ti se acogen,
-
-se alegren, exulten por
-siempre y alborocen ¡ Oh mi rey y mi Dios !
-
-Escucha mis palabras oye
-mis lamentos,
-
-cuando presento mi súplica
-ante ti, ¡ Oh mi rey y mi Dios !
+cuando presento mi súplica ante ti, ¡ Oh mi rey y mi Dios !
 
 ...Tú en la noche, tarde... oyes mi voz...</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>el contenido de la letra no coincide con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Dom#&#x27; entre dos palabras; más cercano por centro -&gt; palabra 5</li><li>acorde &#x27;Mi&#x27; entre dos palabras; más cercano por centro -&gt; palabra 7</li><li>acorde &#x27;Dom#&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Mi&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;La&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Mi&#x27; tras la última palabra; posición al final de la línea</li><li>acorde &#x27;Fam#&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>acorde &#x27;Dom#&#x27; tras la última palabra; posición al final de la línea</li></ul>
 </body>
 </html>

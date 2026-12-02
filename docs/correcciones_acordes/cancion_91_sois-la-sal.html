@@ -16,29 +16,24 @@
 </style>
 </head>
 <body>
-<h1>SOIS LA SAL — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>SOIS LA SAL — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/sois-la-sal.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/sois-la-sal.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>Do  Sol Lam     Mim        Fa Rem    Sol Sol7
-Sois la sal que puede dar sabor a la vida.
-Do  Sol Lam     Mim           Fa   Sol       Do    Sol7
-Sois la luz que tiene que alumbrar, llevar a Dios (Repetir…)</pre>
+<img src='cancion_91.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>Sois la sal que puede dar sabor a la vida.</td><td>Do → Sois (pos 0)<br>Sol → Sois (pos 0)<br>Lam → sal (pos 8)<br>Mim → puede (pos 16)<br>Fa → sabor (pos 26)<br>Rem → sabor (pos 26)<br>Sol → vida. (pos 37)<br>Sol7 → ? (pos 42)</td><td> Do Sol Lam     Mim       Fa Rem     Sol  Sol7</td></tr><tr><td>Sois la luz que tiene que alumbrar, llevar a Dios (Repetir…)</td><td>Do → Sois (pos 0)<br>Sol → Sois (pos 0)<br>Lam → luz (pos 8)<br>Mim → tiene (pos 16)<br>Fa → alumbrar, (pos 26)<br>Sol → llevar (pos 36)<br>Do → Dios (pos 45)</td><td> Do Sol Lam     Mim       Fa        Sol      Do (Sol7)</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">Do  Sol Lam     Mim        Fa Rem    Sol Sol7
+<pre class="nuevo"> Do Sol Lam     Mim       Fa Rem     Sol  Sol7
 Sois la sal que puede dar sabor a la vida.
-Do  Sol Lam     Mim           Fa   Sol       Do    Sol7
+ Do Sol Lam     Mim       Fa        Sol      Do (Sol7)
 Sois la luz que tiene que alumbrar, llevar a Dios (Repetir…)</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>los acordes no coinciden con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Sol&#x27; entre dos palabras; más cercano por centro -&gt; palabra 9</li><li>acorde &#x27;Sol7&#x27; tras la última palabra; posición al final de la línea</li><li>dos o más acordes sobre la palabra 0 (&#x27;Sois&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Sois&#x27;)</li><li>dos o más acordes sobre la palabra 6 (&#x27;sabor&#x27;)</li><li>dos o más acordes sobre la palabra 6 (&#x27;sabor&#x27;)</li><li>acorde &#x27;Mim&#x27; entre dos palabras; más cercano por centro -&gt; palabra 4</li><li>dos o más acordes sobre la palabra 0 (&#x27;Sois&#x27;)</li><li>dos o más acordes sobre la palabra 0 (&#x27;Sois&#x27;)</li></ul>
 </body>
 </html>

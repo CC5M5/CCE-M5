@@ -16,51 +16,34 @@
 </style>
 </head>
 <body>
-<h1>LA PAZ TE DOY — Informe de corrección de acordes</h1>
-<p>Estado: ⚠️ con errores</p>
+<h1>LA PAZ TE DOY — Informe de corrección de acordes (lote 2)</h1>
+<p>Estado: OK — Alineación letra BD vs página: 1.000</p>
 <p>URL: <a href="https://betaniamusic.blogspot.com/2018/06/la-paz-te-doy.html" target="_blank">https://betaniamusic.blogspot.com/2018/06/la-paz-te-doy.html</a></p>
 <h2>(a) Página original</h2>
-
-<p><em>Original (acordes sobre letra, tal cual en la BD antes de corregir):</em></p>
-<pre>Do
-La paz te doy a ti, mi hermano,
-                       Sol
-la paz que Dios me regaló,
-Sol
-y en un abrazo a ti te entrego
-           Sol7            Do (Do7)
-la paz que llevo en mi corazón. (bis)
-
-      Fa        Do
-Recíbela, recíbela,
-           Rem
-esta es la paz
-             Sol         Do Do7
-que el mundo no te puede dar. (bis)</pre>
+<img src='cancion_51.png' alt='página original'>
 <h2>(b) Mapeo acorde→sílaba detectado</h2>
 <table>
-  <tr><th>Línea de letra</th><th>Acorde (original)</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
-  
+  <tr><th>Línea de letra</th><th>Mapeo acorde→sílaba</th><th>Acorde (nuevo)</th></tr>
+  <tr><td>La paz te doy a ti, mi hermano,</td><td>Do → La (pos 0)</td><td> Do</td></tr><tr><td>la paz que Dios me regaló,</td><td>Sol → regaló, (pos 19)</td><td>                   Sol</td></tr><tr><td>la paz que llevo en mi corazón. (bis)</td><td>Sol7 → llevo (pos 11)<br>Do → corazón. (pos 23)</td><td>           Sol7        Do (Do7)</td></tr><tr><td>Recíbela, recíbela,</td><td>Fa → Recíbela, (pos 0)<br>Do → recíbela, (pos 10)</td><td> Fa       Do</td></tr><tr><td>esta es la paz</td><td>Rem → paz (pos 11)</td><td>           Rem</td></tr><tr><td>que el mundo no te puede dar. (bis)</td><td>Sol → no (pos 13)<br>Do → dar. (pos 25)<br>Do7 → ? (pos 35)</td><td>             Sol         Do        Do7</td></tr>
 </table>
 <h2>(c) Renderización nueva (monoespaciada)</h2>
-<pre class="nuevo">Do
+<pre class="nuevo"> Do
 La paz te doy a ti, mi hermano,
-                       Sol
+                   Sol
 la paz que Dios me regaló,
-Sol
 y en un abrazo a ti te entrego
-           Sol7            Do (Do7)
+           Sol7        Do (Do7)
 la paz que llevo en mi corazón. (bis)
 
-      Fa        Do
+ Fa       Do
 Recíbela, recíbela,
            Rem
 esta es la paz
-             Sol         Do Do7
+             Sol         Do        Do7
 que el mundo no te puede dar. (bis)</pre>
 <h2>Errores (bloquean)</h2>
-<ul><li>los acordes no coinciden con la medición (no se puede normalizar la estructura)</li></ul>
-<h2>Casos ambiguos (marcados, decisión humana)</h2>
 <ul></ul>
+<h2>Casos ambiguos (marcados, decisión humana)</h2>
+<ul><li>acorde &#x27;Rem&#x27; entre dos palabras; más cercano por centro -&gt; palabra 3</li><li>acorde &#x27;Do7&#x27; tras la última palabra; posición al final de la línea</li></ul>
 </body>
 </html>
